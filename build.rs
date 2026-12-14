@@ -24,6 +24,24 @@ fn main() {
         fs::write(dest, format!("{lines:?}")).unwrap();
     }
 
+    // Sur Intel, SDL Cocoa utilise @available. Rust passe -nodefaultlibs à
+    // Clang, qui omet alors le support de __isPlatformVersionAtLeast.
+    // Le linker ne prend dans l’archive que les symboles encore manquants.
+    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos")
+        && env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("x86_64")
+    {
+        println!("cargo:rerun-if-env-changed=DEVELOPER_DIR");
+        let output = Command::new("xcrun")
+            .args(["clang", "--print-resource-dir"])
+            .output()
+            .expect("Localisation des ressources de Clang");
+        assert!(output.status.success(), "Ressources de Clang introuvables");
+        let path = String::from_utf8(output.stdout).expect("Chemin des ressources de Clang");
+        let runtime = PathBuf::from(path.trim()).join("lib/darwin/libclang_rt.osx.a");
+        assert!(runtime.is_file(), "Archive Clang absente de {runtime:?}");
+        println!("cargo:rustc-link-arg={}", runtime.display());
+    }
+
     println!("cargo:rerun-if-changed=ressources/icone/plateformes/windows/Banana.ico");
     println!("cargo:rerun-if-changed=ressources/windows/Banana.manifest");
     println!("cargo:rerun-if-changed=ressources/windows/banana.rc.in");

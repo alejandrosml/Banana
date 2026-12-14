@@ -25,7 +25,7 @@ L’interface et les notices existent en **13 langues**. Vous pouvez choisir le 
 
 ## Compiler et lancer
 
-Installez Rust 1.89 ou plus récent avec Cargo, un compilateur C et C++ et les outils de développement de votre système. Sur macOS, installez les outils en ligne de commande de Xcode. Sous Windows, utilisez les outils de compilation Visual Studio avec le SDK Windows. Sous Linux, les bibliothèques nécessaires au son et à l’affichage sont indiquées dans le [workflow de vérification](.github/workflows/verification.yml).
+Installez Rust 1.89 ou plus récent avec Cargo, un compilateur C et C++ et les outils de développement de votre système. Sur macOS, installez les outils en ligne de commande de Xcode et lancez `export MACOSX_DEPLOYMENT_TARGET=11.0` avant la compilation pour donner la même cible à SDL et à Rust. Sous Windows, utilisez les outils de compilation Visual Studio avec le SDK Windows. Sous Linux, les bibliothèques nécessaires au son et à l’affichage sont indiquées dans le [workflow de vérification](.github/workflows/verification.yml).
 
 Depuis la racine du dépôt, avec SDL 3 et ses fichiers de développement installés, lancez le jeu avec la commande suivante.
 

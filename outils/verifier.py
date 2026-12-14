@@ -73,6 +73,10 @@ def main():
     # Les contrôles tournent sans écran ni son : pilotes factices de SDL et rendu logiciel.
     env = dict(os.environ, SDL_VIDEO_DRIVER='dummy', SDL_AUDIO_DRIVER='dummy', SDL_RENDER_DRIVER='software')
 
+    if sys.platform == 'darwin':
+        # CMake, Clang et rustc doivent cibler la même version du système.
+        env.setdefault('MACOSX_DEPLOYMENT_TARGET', '11.0')
+
     etape('Tests')
     lancer(cargo + ['test', '--release'] + drapeaux, env)
     if options.complet:
