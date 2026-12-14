@@ -24,12 +24,10 @@ fn main() {
         fs::write(dest, format!("{lines:?}")).unwrap();
     }
 
-    // Sur Intel, SDL Cocoa utilise @available. Rust passe -nodefaultlibs à
+    // Sur macOS, SDL Cocoa utilise @available. Rust passe -nodefaultlibs à
     // Clang, qui omet alors le support de __isPlatformVersionAtLeast.
     // Le linker ne prend dans l’archive que les symboles encore manquants.
-    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos")
-        && env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("x86_64")
-    {
+    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
         println!("cargo:rerun-if-env-changed=DEVELOPER_DIR");
         let output = Command::new("xcrun")
             .args(["clang", "--print-resource-dir"])
