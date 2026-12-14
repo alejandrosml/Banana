@@ -1,0 +1,7 @@
+/target/
+**/__pycache__/
+*.pyc
+.DS_Store
+._*
+# Copies de conservation locales. Décision à prendre avant toute diffusion.
+/originaux/

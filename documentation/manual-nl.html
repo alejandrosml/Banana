@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana · Spelhandleiding</title><style>
+:root{--ink:#172a2c;--green:#145b55;--line:#c5d5ce;--tint:#eef4f0;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:2.6rem 3.4rem 4rem;background:#fffefa;overflow-wrap:anywhere}
+header{border-top:5px solid var(--green);padding-top:1rem}header b{color:var(--green)}
+h1,h2,h3{line-height:1.24;text-wrap:balance}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0}h2{font-size:1.8rem;margin:0 0 .7em}
+h3{font-size:1.2rem;margin:1.25em 0 .4em}p{margin:.65em 0}a{color:var(--green);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.5rem}
+nav{background:var(--tint);padding:1.1rem 1.3rem;border-left:4px solid var(--green);margin:1.3rem 0}
+nav ul,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1em}
+nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:.12em 0}
+kbd{font: .88em ui-monospace,Menlo,Consolas,monospace;padding:.1em .3em;border:1px solid #bec9c5;border-radius:.2em;background:#fafbf8;white-space:nowrap;line-height:2}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:.36em .55em;border-bottom:1px solid var(--line)}
+th{width:36%;background:var(--tint);font-weight:400}.piece{display:grid;grid-template-columns:2rem 1fr;gap:.45rem}
+.piece img{margin-top:.15rem}figure{margin:.7rem 0}figure img{max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption,footer{font-size:.91em;color:#43575b}footer a{float:right}a:focus-visible{outline:3px solid #a34a10}
+@media(max-width:600px){main{padding:1rem 1.1rem 2rem}nav ul,.gallery{grid-template-columns:1fr}h2{font-size:1.5rem}th,td{padding:.35rem}}
+@media print{body,main{background:white}main{max-width:none;padding:0;font:10.5pt/1.44 Georgia,serif}h1{font-size:26pt}h2{font-size:17pt}a{color:inherit}h2,h3{break-after:avoid}figure,tr,.piece{break-inside:avoid}figure img{max-height:68mm}}
+</style></head>
+<body><main><header><b>Banana</b><h1>Spelhandleiding</h1><p>Een ontsnapte aap heeft zich op de 51e verdieping van een pakhuis verstopt. Op de 50 verdiepingen eronder heeft hij overal bananenschillen achtergelaten. Help Berti alle schillen op te ruimen zonder dat de monsters hem te pakken krijgen.</p></header>
+<section id="s3"><h2>Aan de slag</h2>
+<p>Druk op het titelscherm op <kbd>Enter</kbd>. Met de pijltjestoetsen loopt Berti horizontaal of verticaal. Links zie je hoeveel stappen je hebt gezet en rechts op welke verdieping je bent. Druk op <kbd>R</kbd> of klik op het gezicht van Berti om de verdieping opnieuw te spelen.</p>
+</section>
+<nav id="s1" aria-labelledby="index"><h2 id="index">Inhoud</h2><ul>
+<li><a href="#s3">Aan de slag</a></li>
+<li><a href="#s17">Spelregels en speelstukken</a></li>
+<li><a href="#s2">Toetsenbord</a></li>
+<li><a href="#input">Muis en controller</a></li>
+<li><a href="#solve">Een oplossing bekijken</a></li>
+<li><a href="#watch">Een poging terugkijken</a></li>
+<li><a href="#edit">Verdiepingseditor</a></li>
+<li><a href="#s4">Menu’s en opdrachten</a></li>
+<li><a href="#s5">Spel</a></li>
+<li><a href="#s6">Opties</a></li>
+<li><a href="#using-help">De handleiding lezen</a></li>
+<li><a href="#archive">Beelden uit de Duitse uitgave van 1992</a></li>
+</ul></nav>
+<section id="s17"><h2>Spelregels en speelstukken</h2>
+<p class="piece"><img alt="" src="images/aide-01.svg" width="28" height="28"><span><strong>Berti</strong> · Een vakje verder lopen telt als één stap, ook als je meerdere kisten tegelijk duwt. Wachten kost geen stappen, maar de monsters blijven bewegen.</span></p>
+<p class="piece"><img alt="" src="images/aide-02.svg" width="28" height="28"><span><strong>Bananenschil</strong> · Loop over een schil om die op te rapen. Niemand kan een schil verschuiven en monsters kunnen er niet overheen. Laat er een voor de ingang van een gang liggen om de monsters tegen te houden.</span></p>
+<p class="piece"><img alt="" src="images/aide-03.svg" width="28" height="28"><span><strong>Muur</strong> · Grijze blokken zitten vast. Sla een hoek om, dan raakt een monster dat je achtervolgt je uit het oog.</span></p>
+<p class="piece"><img alt="" src="images/aide-04.svg" width="28" height="28"><span><strong>Lichte kist</strong> · Je kunt een hele rij lichtblauwe kisten voor je uit duwen. Bedenk hoe je terugkomt voordat je de doorgang afsluit.</span></p>
+<p class="piece"><img alt="" src="images/aide-05.svg" width="28" height="28"><span><strong>Zware kist</strong> · Een donkerblauwe kist kan alleen vooruit als het vakje erachter vrij is. Je kunt de kist ook met een rij lichte kisten vooruitduwen.</span></p>
+<p class="piece"><img alt="" src="images/aide-06.svg" width="28" height="28"><span><strong>Deur</strong> · De genummerde blokken zijn deuren. Zolang ze dicht zijn, houden ze ook monsters tegen.</span></p>
+<p class="piece"><img alt="" src="images/aide-07.svg" width="28" height="28"><span><strong>Sleutel</strong> · Raap een sleutel op om de deur met hetzelfde nummer te openen. Kijk eerst wat erachter zit.</span></p>
+<p class="piece"><img alt="" src="images/aide-08.svg" width="28" height="28"><span><strong>Groen monster</strong> · Zodra het je ziet, zet het de achtervolging in. Het kan geen kisten duwen. Word je gepakt, dan moet je de verdieping opnieuw spelen.</span></p>
+<p class="piece"><img alt="" src="images/aide-09.svg" width="28" height="28"><span><strong>Paars monster</strong> · Dit monster kan wel kisten duwen. Ook na de laatste schil moet je nog uit zijn buurt blijven tot het spel aangeeft dat je hebt gewonnen.</span></p>
+</section>
+<section id="s2"><h2>Toetsenbord</h2>
+<table aria-label="Toetsenbord">
+<tr><th scope="row"><kbd>← ↑ ↓ →</kbd> / <kbd>Space</kbd></th><td>In vier richtingen bewegen of stoppen met doorlopen.</td></tr>
+<tr><th scope="row"><kbd>F2</kbd> / <kbd>⌘N</kbd> / <kbd>Ctrl+N</kbd></th><td>Een nieuw spel beginnen.</td></tr>
+<tr><th scope="row"><kbd>F3</kbd> / <kbd>P</kbd></th><td>Het spel pauzeren of hervatten.</td></tr>
+<tr><th scope="row"><kbd>F4</kbd></th><td>De opties openen en de taal kiezen.</td></tr>
+<tr><th scope="row"><kbd>F5</kbd> / <kbd>Tab</kbd></th><td>Wisselen tussen stap voor stap lopen en doorlopen.</td></tr>
+<tr><th scope="row"><kbd>F7</kbd> / <kbd>PgUp</kbd> / <kbd>PgDn</kbd></th><td>Een verdieping kiezen of naar de vorige of volgende gaan.</td></tr>
+<tr><th scope="row"><kbd>F8</kbd> / <kbd>F9</kbd></th><td>Een verdieping markeren of teruggaan naar de gemarkeerde verdieping.</td></tr>
+<tr><th scope="row"><kbd>F10</kbd> / <kbd>F11</kbd> / <kbd>F12</kbd></th><td>De menu’s openen, de ranglijst bekijken of de makers van het spel zien.</td></tr>
+<tr><th scope="row"><kbd>F1</kbd> / <kbd>F6</kbd></th><td>De bediening bekijken of de geïllustreerde handleiding openen.</td></tr>
+<tr><th scope="row"><kbd>M</kbd> / <kbd>G</kbd></th><td>Met M het geluid en met G de grafische weergave wijzigen.</td></tr>
+<tr><th scope="row"><kbd>R</kbd></th><td>De verdieping opnieuw spelen.</td></tr>
+<tr><th scope="row"><kbd>S</kbd></th><td>Vanaf de huidige positie een oplossing zoeken.</td></tr>
+<tr><th scope="row"><kbd>V</kbd></th><td>De poging terugkijken.</td></tr>
+<tr><th scope="row"><kbd>E</kbd></th><td>De verdiepingseditor openen.</td></tr>
+<tr><th scope="row"><kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd></th><td>Een opgeslagen profiel openen.</td></tr>
+<tr><th scope="row"><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd></th><td>Je voortgang opslaan.</td></tr>
+<tr><th scope="row"><kbd>Alt+Enter</kbd></th><td>In Windows wisselen tussen een venster en het volledige scherm.</td></tr>
+<tr><th scope="row"><kbd>⌘Q</kbd> / <kbd>Ctrl+Q</kbd> / <kbd>Alt+F4</kbd></th><td>Het spel afsluiten.</td></tr>
+</table></section>
+<section id="input"><h2>Muis en controller</h2>
+<h3 id="s10">Lopen en stoppen</h3><p>Klik links, rechts, boven of onder Berti. In de stapmodus loopt hij één vakje per klik. Als hij doorloopt, stopt hij pas bij een obstakel of als je op hem klikt. Met het toetsenbord laat je in de stapmodus de pijltjestoets los. Bij doorlopen druk je op de spatiebalk om te stoppen.</p>
+<p>De makkelijke modus met muis staat aanvankelijk uit. Schakel die in via <kbd>F4</kbd> en klik op een vakje. Berti zoekt de weg en haalt zo nodig sleutels op. Hij duwt een kist alleen als hij hem kan terugzetten of als hij na de duw nog een oplossing kent. De gele hoekjes van het gekozen vakje worden wit als Berti wacht of uitwijkt voor een monster. Lukt het niet om erlangs te komen, dan krijg je een melding. Klik op Berti of druk op een pijltjestoets om het over te nemen.</p>
+<p>Je kunt op elk moment een controller aansluiten. Beweeg met de richtingstoetsen of de linker stick. Bevestig met <kbd>A</kbd>, stop Berti met <kbd>B</kbd> of <kbd>X</kbd>, sluit een menu met <kbd>B</kbd> en begin opnieuw met <kbd>Y</kbd>. Met <kbd>Start</kbd> pauzeer je het spel, met <kbd>Select</kbd> zie je de bediening en met <kbd>LB</kbd> en <kbd>RB</kbd> ga je naar een andere verdieping.</p>
+</section>
+<section id="solve"><h2>Een oplossing bekijken</h2>
+<p>Druk tijdens het spelen op <kbd>S</kbd> om vanaf je huidige positie een route te zoeken. De demonstratie speelt zich af in een kopie van je spel. De voorkeur gaat uit naar zo min mogelijk stappen en daarna naar zo min mogelijk beurten.</p>
+<p>Het spel meldt wanneer bewezen is dat het met minder stappen niet lukt. Ook als de zoekactie niets oplevert, kan er nog een oplossing zijn. Met <kbd>S</kbd>, <kbd>Esc</kbd> of de spatiebalk ga je precies verder waar je was. Je records en voortgang veranderen niet.</p>
+</section>
+<section id="watch"><h2>Een poging terugkijken</h2>
+<p>Druk je tijdens het spelen op <kbd>V</kbd>, dan eindigt je huidige poging. Na het terugkijken begin je weer aan het begin van de verdieping.</p>
+<p>Druk op <kbd>V</kbd> om je huidige poging of de laatste voltooide of afgebroken poging terug te zien. Ook de monsters maken dezelfde bewegingen. Met <kbd>V</kbd> begin je weer vooraan en met <kbd>Esc</kbd> of de spatiebalk stop je het afspelen. De tekstbestanden staan in de map <kbd>rejeux</kbd> bij de spelinstellingen. Sleep een bestand naar het spelvenster om het te bekijken. Dit heeft geen invloed op de ranglijst.</p>
+</section>
+<section id="edit"><h2>Verdiepingseditor</h2>
+<p>Druk op <kbd>E</kbd> en kies een speelstuk uit het palet. Klik om het te plaatsen, sleep om meerdere vakjes te vullen en klik met rechts om te wissen. Om een verdieping te testen heb je precies één Berti en minstens één schil nodig.</p>
+<p>Verplaats de cursor met de pijltjestoetsen. Kies een ander speelstuk met <kbd>PgUp</kbd>, <kbd>PgDn</kbd> of <kbd>Tab</kbd>. Plaats het met <kbd>Enter</kbd> of de spatiebalk en wis het met <kbd>Del</kbd> of <kbd>Backspace</kbd>. Met <kbd>Z</kbd> maak je de laatste bewerking ongedaan en met <kbd>N</kbd> begin je aan een nieuwe verdieping.</p>
+<p>Met <kbd>T</kbd> probeer je de verdieping uit zonder dat de poging meetelt voor de ranglijst. Tijdens de test begin je met <kbd>R</kbd> opnieuw en ga je met <kbd>E</kbd> terug naar de editor. In de editor controleert <kbd>V</kbd> of je alle schillen kunt verzamelen zonder de achtervolging door monsters na te bootsen. Soms geeft de controle geen uitsluitsel.</p>
+<p>Als het palet zichtbaar is, sla je met <kbd>S</kbd> een kopie op in de map <kbd>etages</kbd>. Open de map met <kbd>O</kbd>. Sleep een verdiepingsbestand naar het venster om het te bewerken. Met <kbd>E</kbd> of <kbd>Esc</kbd> verlaat je de editor. Je laatste ontwerp blijft bewaard.</p>
+<p>Met <kbd>LB</kbd> en <kbd>RB</kbd> kies je een speelstuk op de controller, met <kbd>A</kbd> plaats je het en met <kbd>X</kbd> wis je het. Met <kbd>Y</kbd> speel je een test, met <kbd>Start</kbd> controleer je de verdieping en met <kbd>B</kbd> verlaat je de editor. Tijdens een test brengt <kbd>Select</kbd> je terug naar de editor.</p>
+</section>
+<section id="s4"><h2>Menu’s en opdrachten</h2>
+<p>Open de menu’s met <kbd>F10</kbd> en gebruik de pijltjestoetsen om een opdracht te kiezen. Bevestig met <kbd>Enter</kbd> of annuleer met <kbd>Esc</kbd>. Met <kbd>Tab</kbd> ga je in een dialoogvenster naar het volgende veld.</p>
+</section>
+<section id="s5"><h2>Spel</h2>
+<h3 id="s12">Nieuw spel</h3><p>Met <kbd>F2</kbd> begin je weer op de eerste verdieping. Sla eerst je huidige voortgang op.</p>
+<h3 id="s13">Pauze</h3><p>Met <kbd>F3</kbd> zet je Berti en de monsters tegelijk stil. Zo kun je rustig de route uitstippelen.</p>
+<h3 id="s15">Opslaan</h3><p>Zodra je een verdieping hebt voltooid, kun je je voortgang onder een spelersnaam opslaan. Een wachtwoord is optioneel. Gebruik <kbd>⌘S</kbd> op de Mac of <kbd>Ctrl+S</kbd> in Windows.</p>
+<p>De naam en het wachtwoord mogen elk maximaal 24 tekens uit Windows-1252 bevatten. Een naam is verplicht en mag geen = of spaties aan het begin of einde bevatten.</p>
+<h3 id="s14">Openen</h3><p>Kies je profiel met <kbd>⌘O</kbd> of <kbd>Ctrl+O</kbd> en voer zo nodig je wachtwoord in. Je keert terug naar de laatst bereikte verdieping.</p>
+<h3 id="s7">Afsluiten</h3><p>Sla je voortgang op voordat je het spel met <kbd>⌘Q</kbd> of <kbd>Alt+F4</kbd> afsluit.</p>
+</section>
+<section id="s6"><h2>Opties</h2>
+<p>Bij de eerste start kiest het spel de eerste beschikbare taal uit de voorkeurslijst van je systeem. Is geen van die talen beschikbaar, dan start het spel in het Engels. Met <kbd>F4</kbd> kies je uit 13 talen. Het spel onthoudt je keuze. Met <kbd>G</kbd> wissel je tussen de verbeterde en de klassieke weergave. Dit geldt ook voor de afbeeldingen in deze handleiding.</p>
+<h3 id="s16">Geluid</h3><p>Druk op <kbd>M</kbd> om de geluidseffecten aan of uit te zetten.</p>
+<h3 id="s8">Een verdieping opnieuw spelen</h3><p>Speel een verdieping uit om de volgende vrij te spelen. Met <kbd>F7</kbd> kun je terug om je record te verbeteren. <kbd>F8</kbd> bewaart alleen het nummer van de verdieping. Brengt <kbd>F9</kbd> je naar een verdieping die je nog niet hebt vrijgespeeld, dan telt die oefenpoging niet mee voor de ranglijst.</p>
+<h3 id="s11">Wachtwoord</h3><p>Voer eerst je oude wachtwoord en dan het nieuwe in. Hoofdletters en kleine letters zijn verschillend.</p>
+<h3 id="s9">Ranglijst</h3><p>Met <kbd>F11</kbd> zie je de tien beste spelers. Hoe meer verdiepingen je hebt voltooid, hoe hoger je staat. Bij een gelijke stand telt de som van je beste resultaten per verdieping. Wie de minste stappen heeft gezet, staat bovenaan.</p>
+</section>
+<section id="using-help"><h2>De handleiding lezen</h2>
+<p>Met <kbd>F6</kbd> open je deze handleiding. Klik op een onderwerp in de inhoudsopgave om er meteen naartoe te gaan. Met <kbd>F1</kbd> bekijk je de bediening tijdens het spelen. In de editor krijg je de toetsen voor het bewerken van een verdieping te zien.</p>
+<p id="s18">Gebruik het muiswiel of de schuifbalk om verder te lezen. Via de inhoudsopgave ga je direct naar het onderwerp dat je zoekt.</p>
+</section>
+<section id="archive"><h2>Beelden uit de Duitse uitgave van 1992</h2>
+<div class="gallery">
+<figure><img alt="" src="images/livret-01.svg"><figcaption>De demonstratie van Banania voor Windows.</figcaption></figure>
+<figure><img alt="" src="images/livret-02.svg"><figcaption>Het spelmenu in de Duitse uitgave.</figcaption></figure>
+<figure><img alt="" src="images/livret-03.svg"><figcaption>Het optiemenu in de Duitse uitgave.</figcaption></figure>
+<figure><img alt="" src="images/livret-04.svg"><figcaption>Het helpmenu in de Duitse uitgave.</figcaption></figure>
+</div></section>
+<footer><a href="#s1">↑ Inhoud</a>Banana · Alejandro San Martin Lamas<br>Banania · Rüdiger Appel &amp; Markuß Golschinski · Data Becker, 1992</footer>
+</main></body></html>

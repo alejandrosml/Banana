@@ -1,0 +1,59 @@
+# Contrôles sur les machines standard de GitHub Actions.
+name: Vérification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+
+jobs:
+  verifier:
+    name: ${{ matrix.systeme }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Linux fait en plus les tests sans optimisation, la compilation avec Rust 1.89 et
+          # la mesure des 300 parties du mode facile, dont le bilan ne dépend pas de la machine.
+          - systeme: ubuntu-latest
+            options: --sdl-source --complet --mesure
+          - systeme: macos-latest
+            options: --sdl-source
+          - systeme: macos-15-intel
+            options: --sdl-source
+          - systeme: windows-11-arm
+            options: --sdl-source
+          - systeme: windows-latest
+            options: --sdl-source
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bibliothèques de développement pour SDL (Linux)
+        if: runner.os == 'Linux'
+        run: >-
+          sudo apt-get update && sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev
+          libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev
+          libasound2-dev libpulse-dev
+      - name: Rust stable, Clippy et Rust 1.89
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            rustup toolchain install 1.89.0 --profile minimal
+          fi
+          rustup default stable
+      - name: Vérifier
+        shell: bash
+        run: python outils/verifier.py ${{ matrix.options }}

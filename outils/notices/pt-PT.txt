@@ -1,0 +1,83 @@
+title Manual do jogo
+intro Um macaco fugiu e escondeu-se no 51.º piso de um armazém. Deixou cascas de banana espalhadas pelos 50 pisos por onde passou. Ajuda o Berti a apanhá-las todas sem se deixar apanhar pelos monstros.
+s3 Primeiros passos
+start Carrega em `Enter` no ecrã inicial. As setas deslocam o Berti na horizontal ou na vertical. O contador da esquerda indica o número de passos e o da direita mostra o piso. Para recomeçares o piso, carrega em `R` ou clica na cara do Berti.
+help Abre este manual com `F6` e escolhe um tema no índice. Com `F1` podes consultar os comandos sem sair do jogo. Se estiveres no editor, vês os comandos de edição.
+s1 Índice
+s17 Regras e peças do jogo
+piece1 Berti|Cada casa que avanças conta como um passo, mesmo que empurres várias caixas de uma só vez. Esperar não custa passos, mas os monstros continuam a mover-se.
+piece2 Casca de banana|Passa por cima de uma casca para a apanhares. Ninguém a consegue empurrar e os monstros não podem passar por cima dela. Deixa uma à entrada de um corredor para lhes barrar a passagem.
+piece3 Parede|Os blocos cinzentos são fixos. Ao virares uma esquina, podes fazer com que o monstro que te persegue te perca de vista.
+piece4 Caixa leve|Podes empurrar uma fila inteira de caixas azuis-claras. Antes de fechares uma passagem, pensa por onde vais voltar.
+piece5 Caixa pesada|Uma caixa azul-escura só avança se a casa imediatamente a seguir estiver livre. Também podes empurrá-la com uma fila de caixas leves.
+piece6 Porta|Os blocos numerados são portas. Enquanto estão fechadas, também impedem a passagem dos monstros.
+piece7 Chave|Quando apanhas uma chave, abre-se a porta com o mesmo número. Primeiro, vê o que está do outro lado.
+piece8 Monstro verde|Persegue o Berti assim que o vê, mas não consegue empurrar caixas. Se o apanhar, tens de recomeçar o piso.
+piece9 Monstro roxo|Também consegue empurrar caixas. Mesmo depois de apanhares a última casca, foge dos monstros até o jogo confirmar a vitória.
+s2 Teclado
+move Andar nas quatro direções ou parar a marcha contínua.
+new Começar um novo jogo.
+pause Fazer uma pausa ou retomar o jogo.
+opts Abrir as opções e escolher o idioma.
+mode Alternar entre a marcha passo a passo e a marcha contínua.
+floors Escolher um piso ou passar ao anterior ou ao seguinte.
+mark Marcar um piso ou voltar ao piso marcado.
+menus Abrir os menus, consultar a classificação ou ver os créditos.
+docs Consultar os comandos ou abrir o manual ilustrado.
+media Ligar ou desligar o som com M e mudar os gráficos com G.
+retry Recomeçar o piso.
+solution Procurar uma solução a partir da posição atual.
+replay Rever a tentativa.
+editor Abrir o editor de pisos.
+load Abrir um perfil guardado.
+save Guardar o progresso.
+full Alternar entre janela e ecrã inteiro no Windows.
+quit Sair do jogo.
+input Rato e comando
+s10 Escolher como andar
+mouse Clica à esquerda, à direita, acima ou abaixo do Berti. No modo passo a passo, cada clique desloca-o uma casa. Em marcha contínua, só para quando encontra um obstáculo ou quando clicas nele. Com o teclado, larga a seta no primeiro modo e carrega na barra de espaços no segundo.
+easy O modo fácil com o rato está inicialmente desligado. Ativa-o nas opções com `F4` e clica numa casa. O Berti procura o caminho e vai buscar as chaves de que precisa. Só empurra uma caixa se a puder repor no sítio ou se souber como acabar o piso depois de a empurrar. Os cantos amarelos da casa escolhida passam a branco enquanto espera ou se desvia de um monstro. Se não conseguir passar, o jogo avisa-te. Clica no Berti ou carrega numa seta para voltares a controlá-lo.
+pad Podes ligar um comando a qualquer momento. Usa o botão direcional ou o manípulo esquerdo para te deslocares. `A` confirma, `B` e `X` param o Berti, `B` fecha o menu e `Y` recomeça o piso. `Start` faz uma pausa, `Select` mostra os comandos e `LB` e `RB` mudam de piso.
+s4 Menus e comandos
+menu Usa `F10` e as setas para percorrer os menus. Confirma com `Enter` ou cancela com `Esc`. Numa caixa de diálogo, `Tab` passa ao campo seguinte.
+s5 Jogo
+s12 Novo jogo
+begin Com `F2` voltas ao primeiro piso. Guarda o teu progresso antes de começares outro jogo.
+s13 Pausa
+stop Carrega em `F3` para imobilizar o Berti e os monstros ao mesmo tempo. Aproveita para estudar o percurso.
+s15 Guardar o jogo
+profile Depois de completares um piso, guarda o progresso com um nome de jogador. A palavra-passe é facultativa. Utiliza `⌘S` no Mac ou `Ctrl+S` no Windows.
+limits O nome e a palavra-passe aceitam até 24 carateres cada um na codificação Windows-1252. O nome é obrigatório e não pode incluir o sinal = nem espaços no início ou no fim.
+s14 Abrir o jogo
+restore Usa `⌘O` ou `Ctrl+O` para escolheres o perfil, introduzires a palavra-passe, caso exista, e voltares ao último piso alcançado.
+s7 Sair
+leave Guarda o progresso que queiras manter antes de fechares o jogo com `⌘Q` ou `Alt+F4`.
+s6 Opções
+settings Ao iniciar pela primeira vez, o jogo escolhe o primeiro idioma disponível na lista de preferências do sistema. Se não encontrar nenhum, abre em inglês. Com `F4` podes escolher entre 13 idiomas. O jogo memoriza a tua escolha. Com `G` alternas entre os gráficos melhorados e os clássicos. Esta opção também se aplica às ilustrações do manual.
+s16 Som
+sound Carrega em `M` para ligar ou desligar os efeitos sonoros.
+s8 Voltar a um piso
+bookmark Completa um piso para desbloquear o seguinte. Com `F7` podes voltar aos anteriores para tentar bater o teu recorde. `F8` guarda apenas o número do piso. Se `F9` te levar a um piso ainda bloqueado, jogas em modo de treino, fora da classificação.
+s11 Palavra-passe
+password Para alterares a palavra-passe do perfil, introduz a antiga e depois a nova. As maiúsculas e as minúsculas são distintas.
+s9 Classificação
+scores Carrega em `F11` para veres os dez melhores jogadores. Fica à frente quem tiver completado mais pisos. Em caso de empate, somam-se os melhores resultados de cada piso e ganha quem tiver dado menos passos.
+solve Ver uma solução
+search Durante o jogo, carrega em `S` para procurar um percurso a partir da posição atual. A demonstração decorre numa cópia da partida. A pesquisa dá prioridade aos percursos com menos passos e, em caso de empate, aos que exigem menos jogadas.
+proof O jogo avisa quando consegue demonstrar que não há um percurso com menos passos. Mesmo que a pesquisa não encontre um caminho, o piso pode ter solução. Carrega em `S`, `Esc` ou na barra de espaços para retomar o jogo no mesmo instante. Os recordes e o progresso mantêm-se.
+watch Rever uma tentativa
+film Com `V` podes rever a tentativa em curso ou a última que concluíste ou abandonaste. Os monstros repetem os mesmos movimentos. Carrega em `V` para rever desde o início ou em `Esc` ou na barra de espaços para parar. Os ficheiros de texto ficam na pasta `rejeux` das preferências. Arrasta um ficheiro para a janela para veres a repetição sem alterar a classificação.
+return Se carregares em `V` durante o jogo, a tentativa em curso termina. Ao saíres da repetição, voltas ao início do piso.
+edit Editor de pisos
+paint Carrega em `E` e escolhe uma peça na paleta. Clica para a colocar, arrasta para preencher várias casas e usa o botão direito para apagar. Para experimentares o piso, precisas de um único Berti e de pelo menos uma casca.
+keys As setas deslocam o cursor. `PgUp`, `PgDn` e `Tab` mudam de peça. Usa `Enter` ou a barra de espaços para a colocar e `Del` ou `Backspace` para a apagar. `Z` anula a última ação e `N` cria um piso novo.
+test Com `T` experimentas o piso fora da classificação. Durante o teste, `R` recomeça e `E` leva-te de volta ao editor. No editor, `V` verifica se é possível apanhar todas as cascas sem simular a perseguição dos monstros. A verificação pode terminar sem uma resposta conclusiva.
+files Com a paleta aberta, `S` guarda uma cópia na pasta `etages` e `O` abre essa pasta. Arrasta um ficheiro de piso para a janela para o editares. Sai do editor com `E` ou `Esc`. O último piso que editaste fica guardado.
+editpad No comando, `LB` e `RB` mudam de peça, `A` coloca-a, `X` apaga-a, `Y` inicia o teste, `Start` verifica o piso e `B` sai. Durante um teste, `Select` leva-te de volta ao editor.
+using-help Como consultar o manual
+scroll Usa a roda do rato ou a barra de deslocamento para continuar a ler. Clica numa ligação do índice para ires diretamente para o tema pretendido.
+archive Imagens da edição alemã de 1992
+fig1 Ecrã de demonstração de Banania para Windows.
+fig2 Menu do jogo na edição alemã.
+fig3 Menu de opções na edição alemã.
+fig4 Menu de ajuda na edição alemã.

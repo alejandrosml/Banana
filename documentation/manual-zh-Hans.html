@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana · 游戏指南</title><style>
+:root{--ink:#172a2c;--green:#145b55;--line:#c5d5ce;--tint:#eef4f0;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:2.6rem 3.4rem 4rem;background:#fffefa;overflow-wrap:anywhere}
+header{border-top:5px solid var(--green);padding-top:1rem}header b{color:var(--green)}
+h1,h2,h3{line-height:1.24;text-wrap:balance}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0}h2{font-size:1.8rem;margin:0 0 .7em}
+h3{font-size:1.2rem;margin:1.25em 0 .4em}p{margin:.65em 0}a{color:var(--green);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.5rem}
+nav{background:var(--tint);padding:1.1rem 1.3rem;border-left:4px solid var(--green);margin:1.3rem 0}
+nav ul,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1em}
+nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:.12em 0}
+kbd{font: .88em ui-monospace,Menlo,Consolas,monospace;padding:.1em .3em;border:1px solid #bec9c5;border-radius:.2em;background:#fafbf8;white-space:nowrap;line-height:2}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:.36em .55em;border-bottom:1px solid var(--line)}
+th{width:36%;background:var(--tint);font-weight:400}.piece{display:grid;grid-template-columns:2rem 1fr;gap:.45rem}
+.piece img{margin-top:.15rem}figure{margin:.7rem 0}figure img{max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption,footer{font-size:.91em;color:#43575b}footer a{float:right}a:focus-visible{outline:3px solid #a34a10}
+@media(max-width:600px){main{padding:1rem 1.1rem 2rem}nav ul,.gallery{grid-template-columns:1fr}h2{font-size:1.5rem}th,td{padding:.35rem}}
+@media print{body,main{background:white}main{max-width:none;padding:0;font:10.5pt/1.44 Georgia,serif}h1{font-size:26pt}h2{font-size:17pt}a{color:inherit}h2,h3{break-after:avoid}figure,tr,.piece{break-inside:avoid}figure img{max-height:68mm}}
+</style></head>
+<body><main><header><b>Banana</b><h1>游戏指南</h1><p>一只猴子躲进了仓库的第 51 层。它经过了 50 层楼，每层都丢满了香蕉皮。快来帮 Berti 捡起所有香蕉皮，小心别让怪物抓住他！</p></header>
+<section id="s3"><h2>快速上手</h2>
+<p>在标题画面按 <kbd>Enter</kbd> 开始游戏。用方向键控制 Berti 上下左右移动。左边的计数器显示步数，右边显示关卡编号。想重玩本关，按 <kbd>R</kbd> 或点击 Berti 的头像即可。</p>
+</section>
+<nav id="s1" aria-labelledby="index"><h2 id="index">目录</h2><ul>
+<li><a href="#s3">快速上手</a></li>
+<li><a href="#s17">游戏规则与关卡元素</a></li>
+<li><a href="#s2">键盘操作</a></li>
+<li><a href="#input">鼠标和手柄</a></li>
+<li><a href="#solve">查看解法</a></li>
+<li><a href="#watch">回放</a></li>
+<li><a href="#edit">关卡编辑器</a></li>
+<li><a href="#s4">菜单与命令</a></li>
+<li><a href="#s5">游戏</a></li>
+<li><a href="#s6">选项</a></li>
+<li><a href="#using-help">阅读指南</a></li>
+<li><a href="#archive">1992 年德语版画面</a></li>
+</ul></nav>
+<section id="s17"><h2>游戏规则与关卡元素</h2>
+<p class="piece"><img alt="" src="images/aide-01.svg" width="28" height="28"><span><strong>Berti</strong> · 每走一格算一步，即使同时推动好几个箱子也只算一步。原地等待不计步数，但怪物仍会移动。</span></p>
+<p class="piece"><img alt="" src="images/aide-02.svg" width="28" height="28"><span><strong>香蕉皮</strong> · 走到香蕉皮上就能把它捡起来。谁也推不动香蕉皮，怪物也无法从上面经过。在通道入口留一块香蕉皮，就能挡住怪物。</span></p>
+<p class="piece"><img alt="" src="images/aide-03.svg" width="28" height="28"><span><strong>墙壁</strong> · 灰色方块无法移动。如果有怪物追你，绕过墙角就能躲开它的视线。</span></p>
+<p class="piece"><img alt="" src="images/aide-04.svg" width="28" height="28"><span><strong>轻箱子</strong> · 排成一行的浅蓝色箱子可以一起推。堵住通道之前，先想好怎么回来。</span></p>
+<p class="piece"><img alt="" src="images/aide-05.svg" width="28" height="28"><span><strong>重箱子</strong> · 想推动深蓝色箱子，先看看它前面一格是不是空的。只有空着才能推。即使中间隔着一排轻箱子，你也可以推动整排箱子，连同重箱子一起往前挪。</span></p>
+<p class="piece"><img alt="" src="images/aide-06.svg" width="28" height="28"><span><strong>门</strong> · 带编号的方块是门。只要门还关着，就能把怪物挡在另一边。</span></p>
+<p class="piece"><img alt="" src="images/aide-07.svg" width="28" height="28"><span><strong>钥匙</strong> · 捡起钥匙就会打开编号相同的门。动手之前先看看门后有什么。</span></p>
+<p class="piece"><img alt="" src="images/aide-08.svg" width="28" height="28"><span><strong>绿色怪物</strong> · 它一看见 Berti 就会追上来，但推不动箱子。一旦被抓住，就得从头再玩这一关。</span></p>
+<p class="piece"><img alt="" src="images/aide-09.svg" width="28" height="28"><span><strong>紫色怪物</strong> · 它还会推箱子。即使捡起了最后一块香蕉皮，在游戏确认过关之前也要小心，别被抓住！</span></p>
+</section>
+<section id="s2"><h2>键盘操作</h2>
+<table aria-label="键盘操作">
+<tr><th scope="row"><kbd>← ↑ ↓ →</kbd> / <kbd>Space</kbd></th><td>向上、下、左、右移动，或停止连续移动。</td></tr>
+<tr><th scope="row"><kbd>F2</kbd> / <kbd>⌘N</kbd> / <kbd>Ctrl+N</kbd></th><td>开始新游戏。</td></tr>
+<tr><th scope="row"><kbd>F3</kbd> / <kbd>P</kbd></th><td>暂停或继续游戏。</td></tr>
+<tr><th scope="row"><kbd>F4</kbd></th><td>打开选项，选择语言。</td></tr>
+<tr><th scope="row"><kbd>F5</kbd> / <kbd>Tab</kbd></th><td>在单步移动和连续移动之间切换。</td></tr>
+<tr><th scope="row"><kbd>F7</kbd> / <kbd>PgUp</kbd> / <kbd>PgDn</kbd></th><td>选择关卡，或前往上一关或下一关。</td></tr>
+<tr><th scope="row"><kbd>F8</kbd> / <kbd>F9</kbd></th><td>为当前关卡添加书签，或返回书签标记的关卡。</td></tr>
+<tr><th scope="row"><kbd>F10</kbd> / <kbd>F11</kbd> / <kbd>F12</kbd></th><td>打开菜单、查看排行榜或查看制作人员名单。</td></tr>
+<tr><th scope="row"><kbd>F1</kbd> / <kbd>F6</kbd></th><td>查看操作说明或打开图文指南。</td></tr>
+<tr><th scope="row"><kbd>M</kbd> / <kbd>G</kbd></th><td>前一个键用于开关声音，后一个键用于切换画面风格。</td></tr>
+<tr><th scope="row"><kbd>R</kbd></th><td>重新开始本关。</td></tr>
+<tr><th scope="row"><kbd>S</kbd></th><td>从当前位置寻找通关路线。</td></tr>
+<tr><th scope="row"><kbd>V</kbd></th><td>回放一次游戏过程。</td></tr>
+<tr><th scope="row"><kbd>E</kbd></th><td>打开关卡编辑器。</td></tr>
+<tr><th scope="row"><kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd></th><td>打开已保存的玩家档案。</td></tr>
+<tr><th scope="row"><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd></th><td>保存玩家进度。</td></tr>
+<tr><th scope="row"><kbd>Alt+Enter</kbd></th><td>在窗口和全屏模式之间切换（Windows）。</td></tr>
+<tr><th scope="row"><kbd>⌘Q</kbd> / <kbd>Ctrl+Q</kbd> / <kbd>Alt+F4</kbd></th><td>退出游戏。</td></tr>
+</table></section>
+<section id="input"><h2>鼠标和手柄</h2>
+<h3 id="s10">选择移动方式</h3><p>点击 Berti 的左边、右边、上方或下方。单步模式下，每点一次就走一格。连续模式下，Berti 会一直走，直到碰到障碍物或你点击他为止。用键盘操作时，单步模式下松开方向键即可停下，连续模式下则要按 <kbd>Space</kbd>。</p>
+<p>鼠标简单模式默认关闭。按 <kbd>F4</kbd> 打开选项，启用该模式后点击目标格。Berti 会自己找路、捡钥匙。只有在能把箱子推回原位，或知道推完后如何通关的情况下，他才会推箱子。等待或躲避怪物时，目标格四角的黄色标记会变白。如果找不到路，游戏会给出提示。点击 Berti 或按方向键就能重新接管操作。</p>
+<p>随时都可以连接手柄。用十字键或左摇杆移动，按 <kbd>A</kbd> 确认。按 <kbd>B</kbd> 或 <kbd>X</kbd> 让 Berti 停下，打开菜单时按 <kbd>B</kbd> 可关闭菜单。按 <kbd>Y</kbd> 重玩本关，按 <kbd>Start</kbd> 暂停，按 <kbd>Select</kbd> 查看操作说明。用 <kbd>LB</kbd> 和 <kbd>RB</kbd> 切换关卡。</p>
+</section>
+<section id="solve"><h2>查看解法</h2>
+<p>游戏中按 <kbd>S</kbd>，即可从当前位置寻找通关路线。游戏会在当前对局的副本上演示。搜索时优先选择步数更少的路线，步数相同则选择回合数更少的路线。</p>
+<p>如果能证明没有步数更少的路线，游戏会明确提示。即使搜索没有找到路线，本关也可能有解。按 <kbd>S</kbd>、<kbd>Esc</kbd> 或 <kbd>Space</kbd>，即可回到开始演示前的那一刻。纪录和进度都不会改变。</p>
+</section>
+<section id="watch"><h2>回放</h2>
+<p>游戏中按 <kbd>V</kbd> 会结束本次尝试。退出回放后，你会回到本关的起点。</p>
+<p>按 <kbd>V</kbd> 可回放当前这次尝试，或上一次已结束或中途放弃的尝试。就连怪物的动作也会原样重现。再按 <kbd>V</kbd> 从头播放，按 <kbd>Esc</kbd> 或 <kbd>Space</kbd> 停止。回放以文本文件的形式保存在设置目录下的 <kbd>rejeux</kbd> 文件夹中。将文件拖到游戏窗口即可观看，不会影响排名。</p>
+</section>
+<section id="edit"><h2>关卡编辑器</h2>
+<p>按 <kbd>E</kbd> 打开编辑器，从工具栏选择一个元素。点击放置，拖动可连续放置，点击鼠标右键可擦除。要试玩关卡，必须有且只有一个 Berti，还要有至少一块香蕉皮。</p>
+<p>用方向键移动光标，按 <kbd>PgUp</kbd>、<kbd>PgDn</kbd> 或 <kbd>Tab</kbd> 切换元素。按 <kbd>Enter</kbd> 或 <kbd>Space</kbd> 放置，按 <kbd>Del</kbd> 或 <kbd>Backspace</kbd> 擦除。按 <kbd>Z</kbd> 撤销上一步操作，按 <kbd>N</kbd> 新建关卡。</p>
+<p>按 <kbd>T</kbd> 试玩关卡，成绩不计入排行榜。试玩时按 <kbd>R</kbd> 重新开始，按 <kbd>E</kbd> 返回编辑器。在编辑器中按 <kbd>V</kbd> 可检查能否捡起所有香蕉皮。检查时不模拟怪物的追逐过程，有时也无法得出结论。</p>
+<p>显示工具栏时，按 <kbd>S</kbd> 将副本保存到 <kbd>etages</kbd> 文件夹，按 <kbd>O</kbd> 打开该文件夹。把关卡文件拖到游戏窗口即可编辑。按 <kbd>E</kbd> 或 <kbd>Esc</kbd> 退出编辑器。上次编辑的布局会保留下来。</p>
+<p>使用手柄时，按 <kbd>LB</kbd> 和 <kbd>RB</kbd> 切换元素，按 <kbd>A</kbd> 放置，按 <kbd>X</kbd> 擦除。按 <kbd>Y</kbd> 试玩，按 <kbd>Start</kbd> 检查关卡，按 <kbd>B</kbd> 退出编辑器。试玩时按 <kbd>Select</kbd> 返回编辑器。</p>
+</section>
+<section id="s4"><h2>菜单与命令</h2>
+<p>按 <kbd>F10</kbd> 打开菜单，用方向键选择项目。按 <kbd>Enter</kbd> 确认，按 <kbd>Esc</kbd> 取消。在对话框里，按 <kbd>Tab</kbd> 可切换输入框。</p>
+</section>
+<section id="s5"><h2>游戏</h2>
+<h3 id="s12">新游戏</h3><p>按 <kbd>F2</kbd> 回到第一关。开始新游戏前，记得先保存进度。</p>
+<h3 id="s13">暂停</h3><p>按 <kbd>F3</kbd> 可让 Berti 和所有怪物同时停下。趁这时候仔细想想接下来怎么走。</p>
+<h3 id="s15">保存</h3><p>过关后，取个玩家名来保存进度。密码可以不设。在 Mac 上按 <kbd>⌘S</kbd>，在 Windows 上按 <kbd>Ctrl+S</kbd>。</p>
+<p>存档使用 Windows-1252 编码。玩家名和密码请使用半角英文字母和数字，每项最多 24 个字符。玩家名不能为空，不能包含等号，也不能以空格开头或结尾。</p>
+<h3 id="s14">打开</h3><p>按 <kbd>⌘O</kbd> 或 <kbd>Ctrl+O</kbd> 选择玩家档案。如果设置了密码，请输入密码。游戏将从上次到达的最后一关开始。</p>
+<h3 id="s7">退出</h3><p>按 <kbd>⌘Q</kbd> 或 <kbd>Alt+F4</kbd> 退出游戏之前，请先保存想保留的进度。</p>
+</section>
+<section id="s6"><h2>选项</h2>
+<p>首次启动时，游戏会按系统语言列表的顺序，选用第一种支持的语言。如果都不支持，就使用英语。按 <kbd>F4</kbd> 可从 13 种语言中选择，游戏会记住你的选择。按 <kbd>G</kbd> 可在增强版画面和经典画面之间切换，本指南中的插图也会随之改变。</p>
+<h3 id="s16">声音</h3><p>按 <kbd>M</kbd> 开启或关闭音效。</p>
+<h3 id="s8">返回之前的关卡</h3><p>通过一关就能解锁下一关。按 <kbd>F7</kbd> 可返回之前的关卡，挑战自己的最佳成绩。按 <kbd>F8</kbd> 只会保存关卡编号。如果按 <kbd>F9</kbd> 进入了尚未解锁的关卡，游戏就会切换到练习模式，成绩不计入排行榜。</p>
+<h3 id="s11">密码</h3><p>要更改玩家档案的密码，请先输入旧密码，再输入新密码。密码区分大小写。</p>
+<h3 id="s9">排行榜</h3><p>按 <kbd>F11</kbd> 查看排名前十的玩家。通关数量越多，排名越高。通关数量相同时，把各关的个人最少步数相加，总步数越少，排名越高。</p>
+</section>
+<section id="using-help"><h2>阅读指南</h2>
+<p>按 <kbd>F6</kbd> 打开本指南，点击目录中的条目就能跳到相应章节。按 <kbd>F1</kbd> 可直接在游戏里查看操作说明。在编辑器里按这个键，看到的就是编辑器的操作说明。</p>
+<p id="s18">用鼠标滚轮或滚动条上下浏览。点击目录中的链接即可直接跳到想看的章节。</p>
+</section>
+<section id="archive"><h2>1992 年德语版画面</h2>
+<div class="gallery">
+<figure><img alt="" src="images/livret-01.svg"><figcaption>Windows 版 Banania 的演示画面。</figcaption></figure>
+<figure><img alt="" src="images/livret-02.svg"><figcaption>德语版的游戏菜单。</figcaption></figure>
+<figure><img alt="" src="images/livret-03.svg"><figcaption>德语版的“选项”菜单。</figcaption></figure>
+<figure><img alt="" src="images/livret-04.svg"><figcaption>德语版的帮助菜单。</figcaption></figure>
+</div></section>
+<footer><a href="#s1">↑ 目录</a>Banana · Alejandro San Martin Lamas<br>Banania · Rüdiger Appel &amp; Markuß Golschinski · Data Becker, 1992</footer>
+</main></body></html>

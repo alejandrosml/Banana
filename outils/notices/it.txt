@@ -1,0 +1,83 @@
+title Guida al gioco
+intro Una scimmia è scappata e si è nascosta al 51º piano di un magazzino. Ha lasciato bucce di banana su tutti i 50 piani sottostanti. Aiuta Berti a raccoglierle senza farsi catturare.
+s3 Per cominciare
+start Premi `Enter` nella schermata iniziale. Le frecce fanno muovere Berti in orizzontale o in verticale. Il contatore a sinistra indica i passi, quello a destra il piano. Per ricominciare il piano premi `R` o fai clic sul viso di Berti.
+help Con `F6` apri questa guida. Scegli un argomento dall’indice per leggerlo. Con `F1` puoi vedere i comandi senza uscire dal gioco. Se sei nell’editor vedrai i comandi per modificare il piano.
+s1 Indice
+s17 Regole ed elementi del gioco
+piece1 Berti|Ogni casella percorsa vale un passo, anche se spingi più casse insieme. Aspettare non costa passi, ma i mostri continuano a muoversi.
+piece2 Buccia|Passaci sopra per raccoglierla. Nessuno può spostarla e i mostri non possono oltrepassarla. Lasciandone una all’imbocco di un corridoio puoi bloccare il passaggio.
+piece3 Muro|I blocchi grigi sono fissi. Svolta dietro un angolo per sfuggire alla vista di un mostro che ti insegue.
+piece4 Cassa leggera|Puoi spingere un’intera fila di casse azzurre. Prima di chiudere un passaggio, pensa a come tornare indietro.
+piece5 Cassa pesante|Puoi spostare una cassa blu scuro solo se la casella subito oltre è libera. Puoi anche spingerla con una fila di casse leggere.
+piece6 Porta|I blocchi numerati sono porte. Finché restano chiuse, tengono a bada anche i mostri.
+piece7 Chiave|Raccogliendo una chiave apri la porta con lo stesso numero. Prima guarda chi c’è dall’altra parte.
+piece8 Mostro verde|Ti insegue quando ti vede, ma non è in grado di spingere le casse. Se ti prende devi ricominciare il piano.
+piece9 Mostro viola|Può spingere le casse anche lui. Dopo aver raccolto l’ultima buccia devi ancora evitare la cattura finché il gioco non conferma la vittoria.
+s2 Tastiera
+move Muoversi nelle quattro direzioni o fermare la marcia continua.
+new Iniziare una nuova partita.
+pause Mettere in pausa o riprendere la partita.
+opts Aprire le opzioni e scegliere la lingua.
+mode Passare dal movimento a passi singoli a quello continuo e viceversa.
+floors Scegliere un piano o passare al precedente o al successivo.
+mark Segnare un piano o tornare a quello segnato.
+menus Aprire i menu, consultare la classifica o vedere i crediti.
+docs Vedere i comandi o aprire la guida illustrata.
+media Attivare o disattivare l’audio con M e cambiare grafica con G.
+retry Ricominciare il piano.
+solution Cercare una soluzione dalla posizione attuale.
+replay Rivedere il tentativo.
+editor Aprire l’editor dei piani.
+load Caricare un profilo.
+save Salvare i progressi.
+full Alternare finestra e schermo intero in Windows.
+quit Uscire dal gioco.
+input Mouse e controller
+s10 Scegliere come muoversi
+mouse Fai clic a sinistra, a destra, sopra o sotto Berti. A passi singoli si sposta di una casella per clic. In marcia continua si ferma solo davanti a un ostacolo o se fai clic su di lui. Con la tastiera, rilascia la freccia nel primo caso e premi la barra spaziatrice nel secondo.
+easy All’inizio la modalità facile con il mouse è disattivata. Attivala nelle opzioni con `F4`, poi fai clic su una casella. Berti trova la strada, raccoglie le chiavi e spinge una cassa solo se sa rimetterla a posto o conosce una soluzione dopo la spinta. I quattro angoli gialli della destinazione diventano bianchi quando aspetta o schiva un mostro. Se non riesce a passare, il gioco ti avverte. Per riprendere il controllo fai clic su Berti o premi una freccia.
+pad Puoi collegare un controller in qualsiasi momento. Muoviti con la croce direzionale o la levetta sinistra. `A` conferma, `B` e `X` fermano Berti, `B` chiude il menu e `Y` fa ricominciare il piano. `Start` mette in pausa, `Select` mostra i comandi e `LB` e `RB` cambiano piano.
+s4 Menu e comandi
+menu Premi `F10` e usa le frecce per esplorare i menu. Conferma con `Enter` o annulla con `Esc`. Nelle finestre di dialogo, `Tab` passa al campo successivo.
+s5 Partita
+s12 Nuova partita
+begin Con `F2` ricominci dal primo piano. Prima di farlo, salva i progressi della partita in corso.
+s13 Pausa
+stop Con `F3` fermi sia Berti sia i mostri. Approfittane per studiare il percorso.
+s15 Salvare la partita
+profile Una volta completato un piano, salva i progressi con il tuo nome di giocatore. La password è facoltativa. Su Mac premi `⌘S`, su Windows `Ctrl+S`.
+limits Il nome e la password possono contenere fino a 24 caratteri ciascuno nella codifica Windows-1252. Il nome è obbligatorio e non può contenere il segno = né spazi iniziali o finali.
+s14 Caricare la partita
+restore Premi `⌘O` o `Ctrl+O` per scegliere il profilo, inserire l’eventuale password e tornare all’ultimo piano raggiunto.
+s7 Uscire
+leave Salva i progressi che vuoi conservare prima di chiudere il gioco con `⌘Q` o `Alt+F4`.
+s6 Opzioni
+settings Al primo avvio il gioco usa la prima lingua disponibile fra quelle preferite nel sistema. Se non ne trova nessuna, usa l’inglese. Con `F4` puoi scegliere fra 13 lingue. La scelta resta memorizzata. Con `G` passi dalla grafica migliorata a quella classica e viceversa, anche per le illustrazioni di questa guida.
+s16 Audio
+sound Premi `M` per attivare o disattivare gli effetti sonori.
+s8 Tornare a un piano
+bookmark Completa un piano per sbloccare il successivo. Con `F7` puoi tornare ai piani precedenti per migliorare il tuo record. `F8` memorizza solo il numero del piano. Se `F9` ti riporta a un piano ancora bloccato, puoi allenarti senza entrare in classifica.
+s11 Password
+password Per modificare la password del profilo, digita la vecchia e poi la nuova. Le maiuscole e le minuscole sono distinte.
+s9 Classifica
+scores Con `F11` vedi i primi dieci giocatori. Precede chi ha completato più piani. In caso di parità, si sommano i migliori risultati di ogni piano e vince chi ha fatto meno passi.
+solve Vedere una soluzione
+search Durante la partita premi `S` per cercare un percorso dalla posizione attuale. La dimostrazione si svolge su una copia della partita. La ricerca privilegia i percorsi con meno passi e poi quelli con meno turni.
+proof Il gioco segnala quando ha dimostrato che non esistono percorsi con meno passi. Anche se la ricerca non trova nulla, il piano potrebbe avere una soluzione. Premi `S`, `Esc` o la barra spaziatrice per riprendere la partita dallo stesso istante. Record e progressi restano invariati.
+watch Rivedere un tentativo
+film Con `V` puoi rivedere il tentativo in corso o l’ultimo che hai concluso o abbandonato. Anche i mostri ripetono gli stessi movimenti. Premi di nuovo `V` per ripartire dall’inizio, oppure `Esc` o la barra spaziatrice per interrompere la riproduzione. I file di testo sono salvati nella cartella `rejeux` delle preferenze. Trascinane uno sulla finestra per guardarlo senza modificare la classifica.
+return Se premi `V` durante la partita, il tentativo in corso si conclude. Al termine della riproduzione tornerai all’inizio del piano.
+edit Editor dei piani
+paint Premi `E` e scegli un elemento dalla tavolozza. Fai clic per posarlo o trascina per riempire più caselle. Il tasto destro cancella. Per provare il piano servono un solo Berti e almeno una buccia.
+keys Le frecce spostano il cursore. `PgUp`, `PgDn` e `Tab` cambiano elemento. `Enter` o la barra spaziatrice lo posano e `Del` o `Backspace` lo cancellano. `Z` annulla l’ultima azione e `N` crea un nuovo piano.
+test Con `T` puoi provare il piano fuori classifica. Durante la prova, `R` ricomincia e `E` torna all’editor. Nell’editor, `V` verifica se è possibile raccogliere tutte le bucce senza simulare l’inseguimento dei mostri. La verifica può terminare senza un risultato certo.
+files Nella tavolozza, `S` salva una copia nella cartella `etages` e `O` la apre. Trascina un file sulla finestra per modificarne il piano. Esci dall’editor con `E` o `Esc`. Alla riapertura ritroverai l’ultimo piano modificato.
+editpad Sul controller, `LB` e `RB` cambiano elemento, `A` lo posa, `X` lo cancella, `Y` avvia la prova, `Start` verifica il piano e `B` esce. Durante una prova, `Select` torna all’editor.
+using-help Consultare la guida
+scroll Usa la rotellina o la barra di scorrimento. Scegli un collegamento nell’indice per andare direttamente all’argomento che ti interessa.
+archive Immagini dell’edizione tedesca del 1992
+fig1 La dimostrazione di Banania per Windows.
+fig2 Il menu della partita nell’edizione tedesca.
+fig3 Il menu delle opzioni nell’edizione tedesca.
+fig4 Il menu della guida nell’edizione tedesca.

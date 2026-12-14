@@ -1,0 +1,30 @@
+1 ICON "@ICON@"
+1 24 "@MANIFEST@"
+1 VERSIONINFO
+FILEVERSION @VERSION_DWORDS@
+PRODUCTVERSION @VERSION_DWORDS@
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS 0x40004L
+FILETYPE 1
+FILESUBTYPE 0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "CompanyName", "Alejandro San Martin Lamas\0"
+      VALUE "Comments", "https://github.com/alejandrosml\0"
+      VALUE "FileDescription", "Banana\0"
+      VALUE "FileVersion", "@VERSION@.@BUILD@\0"
+      VALUE "InternalName", "Banana\0"
+      VALUE "OriginalFilename", "Banana.exe\0"
+      VALUE "ProductName", "Banana\0"
+      VALUE "ProductVersion", "@VERSION@\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

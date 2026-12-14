@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="28" height="28" viewBox="0 0 28 28"><title>aide-04</title><defs>
+<g id="pose0"><rect width="28" height="28" fill="#fff"/><path fill="#000" d="M0 0H24.65L28 3.35V28H3.35L0 24.65Z"/><path fill="#808080" d="M0 0H23.35L27 3.65V27H3.65L0 23.35Z"/><path fill="none" stroke="#000" stroke-width="1" d="M24 24L27.5 27.5"/><path fill="#000" d="M0 0H24.65L25 0.35V25H0.35L0 24.65Z"/><rect x="1" y="1" width="23" height="23" fill="#fff"/><rect x="2" y="2" width="21" height="21" fill="#0ff"/><path fill="#00bfbf" d="M24 1V24H1L2 23H23V2Z"/><polygon fill="#000" points="12.5,2 17.5,7 16,7 16,9 18,9 18,7.5 23,12.5 18,17.5 18,16 16,16 16,18 17.5,18 12.5,23 7.5,18 9,18 9,16 7,16 7,17.5 2,12.5 7,7.5 7,9 9,9 9,7 7.5,7"/><polygon fill="#00bfbf" points="12.5,4 15,6.5 15,10 18.5,10 21,12.5 18.5,15 15,15 15,18.5 12.5,21 10,18.5 10,15 6.5,15 4,12.5 6.5,10 10,10 10,6.5"/></g>
+</defs>
+<use xlink:href="#pose0" x="0" y="0"/>
+</svg>

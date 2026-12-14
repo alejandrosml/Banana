@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana · 遊び方ガイド</title><style>
+:root{--ink:#172a2c;--green:#145b55;--line:#c5d5ce;--tint:#eef4f0;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:2.6rem 3.4rem 4rem;background:#fffefa;overflow-wrap:anywhere}
+header{border-top:5px solid var(--green);padding-top:1rem}header b{color:var(--green)}
+h1,h2,h3{line-height:1.24;text-wrap:balance}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0}h2{font-size:1.8rem;margin:0 0 .7em}
+h3{font-size:1.2rem;margin:1.25em 0 .4em}p{margin:.65em 0}a{color:var(--green);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.5rem}
+nav{background:var(--tint);padding:1.1rem 1.3rem;border-left:4px solid var(--green);margin:1.3rem 0}
+nav ul,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1em}
+nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:.12em 0}
+kbd{font: .88em ui-monospace,Menlo,Consolas,monospace;padding:.1em .3em;border:1px solid #bec9c5;border-radius:.2em;background:#fafbf8;white-space:nowrap;line-height:2}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:.36em .55em;border-bottom:1px solid var(--line)}
+th{width:36%;background:var(--tint);font-weight:400}.piece{display:grid;grid-template-columns:2rem 1fr;gap:.45rem}
+.piece img{margin-top:.15rem}figure{margin:.7rem 0}figure img{max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption,footer{font-size:.91em;color:#43575b}footer a{float:right}a:focus-visible{outline:3px solid #a34a10}
+@media(max-width:600px){main{padding:1rem 1.1rem 2rem}nav ul,.gallery{grid-template-columns:1fr}h2{font-size:1.5rem}th,td{padding:.35rem}}
+@media print{body,main{background:white}main{max-width:none;padding:0;font:10.5pt/1.44 Georgia,serif}h1{font-size:26pt}h2{font-size:17pt}a{color:inherit}h2,h3{break-after:avoid}figure,tr,.piece{break-inside:avoid}figure img{max-height:68mm}}
+</style></head>
+<body><main><header><b>Banana</b><h1>遊び方ガイド</h1><p>1匹のサルが倉庫の51階に隠れました。そこまでの50フロアは、サルが捨てたバナナの皮だらけ。モンスターにつかまらないように、Berti と一緒に全部拾い集めましょう。</p></header>
+<section id="s3"><h2>はじめに</h2>
+<p>タイトル画面で <kbd>Enter</kbd> を押します。矢印キーで Berti を上下左右に動かしましょう。左のカウンターは歩数、右はステージ番号です。やり直すには <kbd>R</kbd> を押すか、Berti の顔のボタンをクリックします。</p>
+</section>
+<nav id="s1" aria-labelledby="index"><h2 id="index">目次</h2><ul>
+<li><a href="#s3">はじめに</a></li>
+<li><a href="#s17">ルールとステージの仕組み</a></li>
+<li><a href="#s2">キーボード操作</a></li>
+<li><a href="#input">マウスとコントローラー</a></li>
+<li><a href="#solve">解き方を見る</a></li>
+<li><a href="#watch">リプレイ</a></li>
+<li><a href="#edit">ステージエディター</a></li>
+<li><a href="#s4">メニューとコマンド</a></li>
+<li><a href="#s5">ゲーム</a></li>
+<li><a href="#s6">オプション</a></li>
+<li><a href="#using-help">ガイドの読み方</a></li>
+<li><a href="#archive">1992年ドイツ語版の画面</a></li>
+</ul></nav>
+<section id="s17"><h2>ルールとステージの仕組み</h2>
+<p class="piece"><img alt="" src="images/aide-01.svg" width="28" height="28"><span><strong>Berti</strong> · 1マス動くと1歩です。箱をいくつまとめて押しても、1マスなら1歩。立ち止まっている間は歩数が増えませんが、モンスターは動き続けます。</span></p>
+<p class="piece"><img alt="" src="images/aide-02.svg" width="28" height="28"><span><strong>バナナの皮</strong> · 上を通ると拾えます。誰も皮を押せず、モンスターは皮の上を通れません。通路の入り口に1枚残しておけば、モンスターの侵入を防げます。</span></p>
+<p class="piece"><img alt="" src="images/aide-03.svg" width="28" height="28"><span><strong>壁</strong> · 灰色のブロックは動かせません。モンスターに追われたら、壁の角を曲がって視界から逃れましょう。</span></p>
+<p class="piece"><img alt="" src="images/aide-04.svg" width="28" height="28"><span><strong>軽い箱</strong> · 水色の箱は、一列に並んでいればまとめて押せます。通路をふさぐ前に、帰り道を考えておきましょう。</span></p>
+<p class="piece"><img alt="" src="images/aide-05.svg" width="28" height="28"><span><strong>重い箱</strong> · 濃い青の箱を押すには、押す方向のすぐ先のマスが空いている必要があります。手前に軽い箱が並んでいても、その列ごと押せます。</span></p>
+<p class="piece"><img alt="" src="images/aide-06.svg" width="28" height="28"><span><strong>扉</strong> · 番号の付いたブロックは扉です。閉まっている間は、モンスターを向こう側に閉じ込めておけます。</span></p>
+<p class="piece"><img alt="" src="images/aide-07.svg" width="28" height="28"><span><strong>鍵</strong> · 拾うと同じ番号の扉が開きます。先に扉の向こうを確かめましょう。</span></p>
+<p class="piece"><img alt="" src="images/aide-08.svg" width="28" height="28"><span><strong>緑のモンスター</strong> · Berti を見つけると追いかけてきますが、箱は押せません。つかまったら、そのステージを最初からやり直します。</span></p>
+<p class="piece"><img alt="" src="images/aide-09.svg" width="28" height="28"><span><strong>紫のモンスター</strong> · こちらは箱を押すこともできます。最後の皮を拾っても、クリアが確定するまでつかまらないようにしましょう。</span></p>
+</section>
+<section id="s2"><h2>キーボード操作</h2>
+<table aria-label="キーボード操作">
+<tr><th scope="row"><kbd>← ↑ ↓ →</kbd> / <kbd>Space</kbd></th><td>上下左右に移動する、または連続移動を止める。</td></tr>
+<tr><th scope="row"><kbd>F2</kbd> / <kbd>⌘N</kbd> / <kbd>Ctrl+N</kbd></th><td>新しいゲームを始める。</td></tr>
+<tr><th scope="row"><kbd>F3</kbd> / <kbd>P</kbd></th><td>ゲームを一時停止する、または再開する。</td></tr>
+<tr><th scope="row"><kbd>F4</kbd></th><td>オプションを開いて言語を選ぶ。</td></tr>
+<tr><th scope="row"><kbd>F5</kbd> / <kbd>Tab</kbd></th><td>1歩ずつの移動と連続移動を切り替える。</td></tr>
+<tr><th scope="row"><kbd>F7</kbd> / <kbd>PgUp</kbd> / <kbd>PgDn</kbd></th><td>ステージを選ぶ、または前後のステージに移動する。</td></tr>
+<tr><th scope="row"><kbd>F8</kbd> / <kbd>F9</kbd></th><td>今のステージにしおりを挟む、またはしおりのステージに戻る。</td></tr>
+<tr><th scope="row"><kbd>F10</kbd> / <kbd>F11</kbd> / <kbd>F12</kbd></th><td>メニューを開く、ランキングを見る、またはクレジットを表示する。</td></tr>
+<tr><th scope="row"><kbd>F1</kbd> / <kbd>F6</kbd></th><td>操作方法を表示する、または図解付きのガイドを開く。</td></tr>
+<tr><th scope="row"><kbd>M</kbd> / <kbd>G</kbd></th><td>左のキーで音のオンとオフを、右のキーでグラフィックを切り替える。</td></tr>
+<tr><th scope="row"><kbd>R</kbd></th><td>今のステージをやり直す。</td></tr>
+<tr><th scope="row"><kbd>S</kbd></th><td>現在の位置からの解き方を探す。</td></tr>
+<tr><th scope="row"><kbd>V</kbd></th><td>プレイを再生する。</td></tr>
+<tr><th scope="row"><kbd>E</kbd></th><td>ステージエディターを開く。</td></tr>
+<tr><th scope="row"><kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd></th><td>保存したプロフィールを読み込む。</td></tr>
+<tr><th scope="row"><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd></th><td>プレイヤーの進行状況を保存する。</td></tr>
+<tr><th scope="row"><kbd>Alt+Enter</kbd></th><td>ウィンドウ表示と全画面表示を切り替える（Windows）。</td></tr>
+<tr><th scope="row"><kbd>⌘Q</kbd> / <kbd>Ctrl+Q</kbd> / <kbd>Alt+F4</kbd></th><td>ゲームを終了する。</td></tr>
+</table></section>
+<section id="input"><h2>マウスとコントローラー</h2>
+<h3 id="s10">移動方法を選ぶ</h3><p>Berti の上下左右のどこかをクリックします。1歩ずつの移動なら、1回のクリックで1マス進みます。連続移動なら、障害物にぶつかるか、Berti をクリックするまで進み続けます。キーボードで止めるには、1歩ずつのときは矢印キーを放し、連続移動のときは <kbd>Space</kbd> を押します。</p>
+<p>マウスのかんたんモードは、最初はオフです。<kbd>F4</kbd> で設定を開いてオンにし、目的のマスをクリックしましょう。Berti が道を探し、必要な鍵を拾います。箱を押すのは、元に戻せるときか、押した後もクリアできると分かっているときだけです。待機中やモンスターをよけている間は、目的地の四隅の印が黄色から白に変わります。道が見つからないときは、メッセージが出ます。Berti をクリックするか矢印キーを押すと、自分で操作できます。</p>
+<p>コントローラーはいつでも接続できます。方向キーか左スティックで移動し、<kbd>A</kbd> で決定します。<kbd>B</kbd> または <kbd>X</kbd> で Berti を止め、メニューでは <kbd>B</kbd> で閉じます。<kbd>Y</kbd> でステージをやり直し、<kbd>Start</kbd> で一時停止、<kbd>Select</kbd> で操作方法を表示します。<kbd>LB</kbd> と <kbd>RB</kbd> でステージを切り替えます。</p>
+</section>
+<section id="solve"><h2>解き方を見る</h2>
+<p>プレイ中に <kbd>S</kbd> を押すと、現在の位置からクリアまでの道順を探します。実演には進行中のゲームのコピーを使います。まず歩数の少ない道順を優先し、歩数が同じならターン数の少ない道順を選びます。</p>
+<p>これ以上歩数を減らせないと証明できたときは、その旨が表示されます。道順が見つからなくても、解き方がないとは限りません。<kbd>S</kbd>、<kbd>Esc</kbd>、<kbd>Space</kbd> のいずれかを押すと、実演を始める直前の状態に戻ります。記録や進行状況は変わりません。</p>
+</section>
+<section id="watch"><h2>リプレイ</h2>
+<p>プレイ中に <kbd>V</kbd> を押すと、その挑戦は終了します。再生を終えるとステージの最初に戻ります。</p>
+<p><kbd>V</kbd> で今のプレイ、または直前に終えたり途中でやめたりしたプレイを再生します。モンスターの動きも同じです。<kbd>V</kbd> でもう一度最初から再生し、<kbd>Esc</kbd> または <kbd>Space</kbd> で停止します。リプレイは設定フォルダー内の <kbd>rejeux</kbd> にテキストファイルとして保存されます。ファイルをゲームのウィンドウにドラッグすると再生できます。ランキングには影響しません。</p>
+</section>
+<section id="edit"><h2>ステージエディター</h2>
+<p><kbd>E</kbd> を押し、パレットからパーツを選びます。クリックで配置し、ドラッグで続けて配置できます。右クリックで消します。テストプレイには、Berti を1人だけ置き、バナナの皮を1枚以上置いてください。</p>
+<p>矢印キーでカーソルを動かし、<kbd>PgUp</kbd>、<kbd>PgDn</kbd>、<kbd>Tab</kbd> でパーツを切り替えます。<kbd>Enter</kbd> または <kbd>Space</kbd> で配置し、<kbd>Del</kbd> または <kbd>Backspace</kbd> で消します。<kbd>Z</kbd> で直前の操作を取り消し、<kbd>N</kbd> で新しいステージを作ります。</p>
+<p><kbd>T</kbd> でテストプレイを始めます。結果はランキングに反映されません。テスト中は <kbd>R</kbd> でやり直し、<kbd>E</kbd> でエディターに戻ります。エディターで <kbd>V</kbd> を押すと、モンスターの追跡を考慮せずに、すべての皮を拾えるか調べます。判定できない場合もあります。</p>
+<p>パレットが表示されているときに <kbd>S</kbd> を押すと、<kbd>etages</kbd> フォルダーにコピーが保存されます。<kbd>O</kbd> でそのフォルダーを開きます。ステージのファイルをウィンドウにドラッグすると編集できます。<kbd>E</kbd> または <kbd>Esc</kbd> でエディターを閉じます。最後に編集した配置は残ります。</p>
+<p>コントローラーでは <kbd>LB</kbd> と <kbd>RB</kbd> でパーツを切り替え、<kbd>A</kbd> で配置し、<kbd>X</kbd> で消します。<kbd>Y</kbd> でテストプレイ、<kbd>Start</kbd> でステージの判定、<kbd>B</kbd> でエディターを終了します。テスト中は <kbd>Select</kbd> でエディターに戻れます。</p>
+</section>
+<section id="s4"><h2>メニューとコマンド</h2>
+<p><kbd>F10</kbd> でメニューを開き、矢印キーで項目を選びます。<kbd>Enter</kbd> で決定、<kbd>Esc</kbd> でキャンセルします。ダイアログでは <kbd>Tab</kbd> で入力欄を移動できます。</p>
+</section>
+<section id="s5"><h2>ゲーム</h2>
+<h3 id="s12">新しいゲーム</h3><p><kbd>F2</kbd> で最初のステージに戻ります。新しいゲームを始める前に、今の進行状況を保存しておきましょう。</p>
+<h3 id="s13">一時停止</h3><p><kbd>F3</kbd> を押すと、Berti もモンスターも止まります。ゆっくり道順を考えましょう。</p>
+<h3 id="s15">保存</h3><p>ステージをクリアしたら、プレイヤー名を付けて進行状況を保存できます。パスワードの設定は任意です。Mac では <kbd>⌘S</kbd>、Windows では <kbd>Ctrl+S</kbd> を使います。</p>
+<p>保存データは Windows-1252 形式です。名前とパスワードには半角英数字を使い、それぞれ24文字以内で入力してください。名前は必須です。名前に = を含めたり、先頭や末尾に空白を入れたりすることはできません。</p>
+<h3 id="s14">開く</h3><p><kbd>⌘O</kbd> または <kbd>Ctrl+O</kbd> でプロフィールを選びます。パスワードを設定している場合は入力してください。最後に到達したステージから再開できます。</p>
+<h3 id="s7">終了</h3><p><kbd>⌘Q</kbd> または <kbd>Alt+F4</kbd> でゲームを終了する前に、残しておきたい進行状況を保存しましょう。</p>
+</section>
+<section id="s6"><h2>オプション</h2>
+<p>初回は、システムの言語リストの先頭から順に、最初に見つかった対応言語が使われます。対応言語がなければ英語になります。<kbd>F4</kbd> で13言語から選べます。選んだ言語は次回も使われます。<kbd>G</kbd> でグラフィックを改良版とクラシック版に切り替えると、このガイドのイラストも切り替わります。</p>
+<h3 id="s16">サウンド</h3><p><kbd>M</kbd> で効果音のオンとオフを切り替えます。</p>
+<h3 id="s8">前のステージに戻る</h3><p>ステージをクリアすると次のステージに進めます。<kbd>F7</kbd> で以前のステージに戻り、自己記録に挑戦できます。<kbd>F8</kbd> でしおりに記録されるのはステージ番号だけです。<kbd>F9</kbd> でまだ解放していないステージに移動した場合は練習モードになり、ランキングには反映されません。</p>
+<h3 id="s11">パスワード</h3><p>プロフィールのパスワードを変更するには、現在のパスワードを入力してから、新しいパスワードを入力します。大文字と小文字は区別されます。</p>
+<h3 id="s9">ランキング</h3><p><kbd>F11</kbd> で上位10人を表示します。クリアしたステージが多いほど上位になります。同数の場合は各ステージの自己ベストの歩数を合計し、少ない人が上位になります。</p>
+</section>
+<section id="using-help"><h2>ガイドの読み方</h2>
+<p><kbd>F6</kbd> でこのガイドを開き、目次から読みたい項目に移動できます。ゲーム画面のまま操作方法を確認するには <kbd>F1</kbd> を押します。エディターでは編集用の操作方法が表示されます。</p>
+<p id="s18">マウスホイールかスクロールバーでページを上下に移動します。目次のリンクを開くと、読みたい項目に直接移動できます。</p>
+</section>
+<section id="archive"><h2>1992年ドイツ語版の画面</h2>
+<div class="gallery">
+<figure><img alt="" src="images/livret-01.svg"><figcaption>Windows 版 Banania のデモ画面。</figcaption></figure>
+<figure><img alt="" src="images/livret-02.svg"><figcaption>ドイツ語版のゲームメニュー。</figcaption></figure>
+<figure><img alt="" src="images/livret-03.svg"><figcaption>ドイツ語版のオプションメニュー。</figcaption></figure>
+<figure><img alt="" src="images/livret-04.svg"><figcaption>ドイツ語版のヘルプメニュー。</figcaption></figure>
+</div></section>
+<footer><a href="#s1">↑ 目次</a>Banana · Alejandro San Martin Lamas<br>Banania · Rüdiger Appel &amp; Markuß Golschinski · Data Becker, 1992</footer>
+</main></body></html>

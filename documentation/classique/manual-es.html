@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana · Guía de juego</title><style>
+:root{--ink:#172a2c;--green:#145b55;--line:#c5d5ce;--tint:#eef4f0;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:2.6rem 3.4rem 4rem;background:#fffefa;overflow-wrap:anywhere}
+header{border-top:5px solid var(--green);padding-top:1rem}header b{color:var(--green)}
+h1,h2,h3{line-height:1.24;text-wrap:balance}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0}h2{font-size:1.8rem;margin:0 0 .7em}
+h3{font-size:1.2rem;margin:1.25em 0 .4em}p{margin:.65em 0}a{color:var(--green);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.5rem}
+nav{background:var(--tint);padding:1.1rem 1.3rem;border-left:4px solid var(--green);margin:1.3rem 0}
+nav ul,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1em}
+nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:.12em 0}
+kbd{font: .88em ui-monospace,Menlo,Consolas,monospace;padding:.1em .3em;border:1px solid #bec9c5;border-radius:.2em;background:#fafbf8;white-space:nowrap;line-height:2}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:.36em .55em;border-bottom:1px solid var(--line)}
+th{width:36%;background:var(--tint);font-weight:400}.piece{display:grid;grid-template-columns:2rem 1fr;gap:.45rem}
+.piece img{margin-top:.15rem}figure{margin:.7rem 0}figure img{max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption,footer{font-size:.91em;color:#43575b}footer a{float:right}a:focus-visible{outline:3px solid #a34a10}
+@media(max-width:600px){main{padding:1rem 1.1rem 2rem}nav ul,.gallery{grid-template-columns:1fr}h2{font-size:1.5rem}th,td{padding:.35rem}}
+@media print{body,main{background:white}main{max-width:none;padding:0;font:10.5pt/1.44 Georgia,serif}h1{font-size:26pt}h2{font-size:17pt}a{color:inherit}h2,h3{break-after:avoid}figure,tr,.piece{break-inside:avoid}figure img{max-height:68mm}}
+</style></head>
+<body><main><header><b>Banana</b><h1>Guía de juego</h1><p>Un mono se ha escondido en la planta 51 de un almacén. En las 50 plantas que ha recorrido ha dejado pieles de plátano. Ayuda a Berti a recogerlas todas sin que lo atrapen.</p></header>
+<section id="s3"><h2>Primeros pasos</h2>
+<p>Pulsa <kbd>Enter</kbd> en la pantalla de título. Las flechas mueven a Berti en horizontal o vertical. El contador de la izquierda marca los pasos y el de la derecha, la planta. Para repetirla, pulsa <kbd>R</kbd> o haz clic en la cara de Berti.</p>
+</section>
+<nav id="s1" aria-labelledby="index"><h2 id="index">Índice</h2><ul>
+<li><a href="#s3">Primeros pasos</a></li>
+<li><a href="#s17">Reglas y piezas</a></li>
+<li><a href="#s2">Teclado</a></li>
+<li><a href="#input">Ratón y mando</a></li>
+<li><a href="#solve">Ver una solución</a></li>
+<li><a href="#watch">Repeticiones</a></li>
+<li><a href="#edit">Editor de plantas</a></li>
+<li><a href="#s4">Menús y comandos</a></li>
+<li><a href="#s5">Partida</a></li>
+<li><a href="#s6">Opciones</a></li>
+<li><a href="#using-help">Leer la guía</a></li>
+<li><a href="#archive">Imágenes de la edición alemana de 1992</a></li>
+</ul></nav>
+<section id="s17"><h2>Reglas y piezas</h2>
+<p class="piece"><img alt="" src="../images/aide-01.png" width="28" height="28"><span><strong>Berti</strong> · Cada movimiento de una casilla cuenta como un paso, incluso al empujar varias cajas. Esperar no suma pasos, pero los monstruos siguen moviéndose.</span></p>
+<p class="piece"><img alt="" src="../images/aide-02.png" width="28" height="28"><span><strong>Piel de plátano</strong> · Pisa una piel para recogerla. Nadie puede empujarla y los monstruos no pueden atravesarla. Deja una en la entrada de un pasillo para protegerlo.</span></p>
+<p class="piece"><img alt="" src="../images/aide-03.png" width="28" height="28"><span><strong>Muro</strong> · Los bloques grises son fijos. Dobla una esquina para que un monstruo que te persigue te pierda de vista.</span></p>
+<p class="piece"><img alt="" src="../images/aide-04.png" width="28" height="28"><span><strong>Caja ligera</strong> · Puedes empujar una fila de cajas de color azul claro. Piensa por dónde vas a volver antes de cerrar un paso.</span></p>
+<p class="piece"><img alt="" src="../images/aide-05.png" width="28" height="28"><span><strong>Caja pesada</strong> · Para mover una caja azul oscuro, la casilla de detrás debe estar libre. Puedes empujarla a través de una fila de cajas ligeras.</span></p>
+<p class="piece"><img alt="" src="../images/aide-06.png" width="28" height="28"><span><strong>Puerta</strong> · Los bloques numerados son puertas. Mientras estén cerradas también sirven para contener a los monstruos.</span></p>
+<p class="piece"><img alt="" src="../images/aide-07.png" width="28" height="28"><span><strong>Llave</strong> · Al recoger una llave se abre la puerta del mismo número. Comprueba qué hay al otro lado antes de hacerlo.</span></p>
+<p class="piece"><img alt="" src="../images/aide-08.png" width="28" height="28"><span><strong>Monstruo verde</strong> · Te persigue cuando te ve, pero no puede empujar cajas. Si te atrapa, tendrás que volver a empezar la planta.</span></p>
+<p class="piece"><img alt="" src="../images/aide-09.png" width="28" height="28"><span><strong>Monstruo morado</strong> · También puede empujar cajas. Incluso después de recoger la última piel, debes evitar que te atrapen hasta que el juego confirme la victoria.</span></p>
+</section>
+<section id="s2"><h2>Teclado</h2>
+<table aria-label="Teclado">
+<tr><th scope="row"><kbd>← ↑ ↓ →</kbd> / <kbd>Space</kbd></th><td>Moverse en las cuatro direcciones o detener la marcha continua.</td></tr>
+<tr><th scope="row"><kbd>F2</kbd> / <kbd>⌘N</kbd> / <kbd>Ctrl+N</kbd></th><td>Empezar una partida nueva.</td></tr>
+<tr><th scope="row"><kbd>F3</kbd> / <kbd>P</kbd></th><td>Pausar o reanudar la partida.</td></tr>
+<tr><th scope="row"><kbd>F4</kbd></th><td>Abrir las opciones y elegir el idioma.</td></tr>
+<tr><th scope="row"><kbd>F5</kbd> / <kbd>Tab</kbd></th><td>Alternar entre movimiento paso a paso y continuo.</td></tr>
+<tr><th scope="row"><kbd>F7</kbd> / <kbd>PgUp</kbd> / <kbd>PgDn</kbd></th><td>Elegir una planta o pasar a la anterior o siguiente.</td></tr>
+<tr><th scope="row"><kbd>F8</kbd> / <kbd>F9</kbd></th><td>Marcar una planta o volver a la marcada.</td></tr>
+<tr><th scope="row"><kbd>F10</kbd> / <kbd>F11</kbd> / <kbd>F12</kbd></th><td>Abrir los menús, ver la clasificación o consultar los créditos.</td></tr>
+<tr><th scope="row"><kbd>F1</kbd> / <kbd>F6</kbd></th><td>Ver los controles o abrir la guía ilustrada.</td></tr>
+<tr><th scope="row"><kbd>M</kbd> / <kbd>G</kbd></th><td>Activar o desactivar el sonido y cambiar los gráficos, respectivamente.</td></tr>
+<tr><th scope="row"><kbd>R</kbd></th><td>Reiniciar la planta.</td></tr>
+<tr><th scope="row"><kbd>S</kbd></th><td>Buscar una solución desde la posición actual.</td></tr>
+<tr><th scope="row"><kbd>V</kbd></th><td>Reproducir el intento.</td></tr>
+<tr><th scope="row"><kbd>E</kbd></th><td>Abrir el editor de plantas.</td></tr>
+<tr><th scope="row"><kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd></th><td>Abrir un perfil guardado.</td></tr>
+<tr><th scope="row"><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd></th><td>Guardar los avances del jugador.</td></tr>
+<tr><th scope="row"><kbd>Alt+Enter</kbd></th><td>Alternar entre ventana y pantalla completa en Windows.</td></tr>
+<tr><th scope="row"><kbd>⌘Q</kbd> / <kbd>Ctrl+Q</kbd> / <kbd>Alt+F4</kbd></th><td>Salir del juego.</td></tr>
+</table></section>
+<section id="input"><h2>Ratón y mando</h2>
+<h3 id="s10">Elegir cómo moverse</h3><p>Haz clic a un lado de Berti, encima o debajo. En el modo paso a paso, cada clic lo mueve una casilla. En el modo continuo avanza hasta chocar con un obstáculo o hasta que hagas clic en él. Con el teclado, suelta la flecha en el primer modo o pulsa <kbd>Space</kbd> en el segundo.</p>
+<p>El modo fácil con ratón está desactivado al principio. Actívalo con <kbd>F4</kbd> y haz clic en una casilla. Berti busca un camino, recoge llaves y solo empuja cajas si puede deshacer la maniobra o conoce una solución después de empujar. Las esquinas amarillas del destino se vuelven blancas mientras espera o esquiva a un monstruo. Si no encuentra paso, te avisa. Haz clic en Berti o pulsa una flecha para retomar el control.</p>
+<p>Conecta un mando en cualquier momento. Usa la cruceta o la palanca izquierda para moverte. <kbd>A</kbd> confirma, <kbd>B</kbd> y <kbd>X</kbd> detienen a Berti, <kbd>B</kbd> cierra el menú e <kbd>Y</kbd> reinicia la planta. <kbd>Start</kbd> pausa la partida, <kbd>Select</kbd> muestra los controles y <kbd>LB</kbd> y <kbd>RB</kbd> cambian de planta.</p>
+</section>
+<section id="solve"><h2>Ver una solución</h2>
+<p>Durante la partida, pulsa <kbd>S</kbd> para buscar un recorrido desde la posición actual. La demostración se ejecuta en una copia de la partida. Se da prioridad a los recorridos con menos pasos y después a los que requieren menos turnos.</p>
+<p>El juego indica cuándo ha demostrado que no existe un recorrido con menos pasos. Si la búsqueda no encuentra ninguno, la planta aún podría tener solución. Pulsa <kbd>S</kbd>, <kbd>Esc</kbd> o <kbd>Space</kbd> para volver al mismo instante de la partida. Los récords y el progreso quedan intactos.</p>
+</section>
+<section id="watch"><h2>Repeticiones</h2>
+<p>Si pulsas <kbd>V</kbd> durante una partida, el intento actual termina. Al cerrar la repetición volverás al principio de la planta.</p>
+<p>Con <kbd>V</kbd> puedes ver tu intento actual o el último que terminaste o abandonaste, con los mismos movimientos de los monstruos. Pulsa <kbd>V</kbd> para verlo desde el principio o <kbd>Esc</kbd> o <kbd>Space</kbd> para detenerlo. Los archivos de texto se guardan en la carpeta <kbd>rejeux</kbd> de las preferencias. Arrastra uno a la ventana para verlo sin afectar a la clasificación.</p>
+</section>
+<section id="edit"><h2>Editor de plantas</h2>
+<p>Pulsa <kbd>E</kbd> y elige una pieza en la paleta. Haz clic para colocarla, arrastra para pintar y usa el botón derecho para borrar. Para probar la planta necesitas un solo Berti y al menos una piel.</p>
+<p>Las flechas mueven el cursor. <kbd>PgUp</kbd>, <kbd>PgDn</kbd> y <kbd>Tab</kbd> cambian de pieza. <kbd>Enter</kbd> o <kbd>Space</kbd> colocan la pieza y <kbd>Del</kbd> o <kbd>Backspace</kbd> la borran. <kbd>Z</kbd> deshace la última acción y <kbd>N</kbd> crea una planta nueva.</p>
+<p>Con <kbd>T</kbd> pruebas la planta fuera de la clasificación. Durante la prueba, <kbd>R</kbd> reinicia y <kbd>E</kbd> vuelve al editor. En el editor, <kbd>V</kbd> comprueba si se pueden recoger todas las pieles sin simular la persecución de los monstruos. La comprobación puede quedar sin concluir.</p>
+<p>En la paleta, <kbd>S</kbd> guarda una copia en la carpeta <kbd>etages</kbd> y <kbd>O</kbd> abre esa carpeta. Arrastra un archivo de planta a la ventana para editarlo. Para salir del editor pulsa <kbd>E</kbd> o <kbd>Esc</kbd>. Se conserva el último diseño.</p>
+<p>Con el mando, <kbd>LB</kbd> y <kbd>RB</kbd> cambian de pieza, <kbd>A</kbd> la coloca, <kbd>X</kbd> la borra, <kbd>Y</kbd> inicia la prueba, <kbd>Start</kbd> comprueba la planta y <kbd>B</kbd> sale. Durante una prueba, <kbd>Select</kbd> vuelve al editor.</p>
+</section>
+<section id="s4"><h2>Menús y comandos</h2>
+<p>Usa <kbd>F10</kbd> y las flechas para recorrer los menús. Confirma con <kbd>Enter</kbd> y cancela con <kbd>Esc</kbd>. En un cuadro de diálogo, <kbd>Tab</kbd> cambia de campo.</p>
+</section>
+<section id="s5"><h2>Partida</h2>
+<h3 id="s12">Nueva partida</h3><p>Con <kbd>F2</kbd> vuelves a la primera planta. Guarda tus avances antes de empezar otra partida.</p>
+<h3 id="s13">Pausa</h3><p>Pulsa <kbd>F3</kbd> para detener a Berti y a los monstruos a la vez. Aprovecha para estudiar el recorrido.</p>
+<h3 id="s15">Guardar</h3><p>Tras completar una planta, guarda tus avances con un nombre de jugador. La contraseña es opcional. En Mac usa <kbd>⌘S</kbd> y en Windows <kbd>Ctrl+S</kbd>.</p>
+<p>El nombre y la contraseña admiten hasta 24 caracteres cada uno en Windows-1252. El nombre no puede quedar en blanco ni contener el signo = o espacios al principio o al final.</p>
+<h3 id="s14">Abrir</h3><p>Usa <kbd>⌘O</kbd> o <kbd>Ctrl+O</kbd> para elegir tu perfil, introducir la contraseña si la hay y volver a la última planta alcanzada.</p>
+<h3 id="s7">Salir</h3><p>Guarda los avances que quieras conservar antes de cerrar el juego con <kbd>⌘Q</kbd> o <kbd>Alt+F4</kbd>.</p>
+</section>
+<section id="s6"><h2>Opciones</h2>
+<p>Al principio se usa el primer idioma compatible de la lista del sistema o el inglés si no hay ninguno. Con <kbd>F4</kbd> puedes escoger entre 13 idiomas. El juego recuerda tu elección. La tecla <kbd>G</kbd> cambia entre gráficos mejorados y clásicos, incluidas las ilustraciones de esta guía.</p>
+<h3 id="s16">Sonido</h3><p>Pulsa <kbd>M</kbd> para activar o silenciar los efectos de sonido.</p>
+<h3 id="s8">Volver a una planta</h3><p>Completa una planta para desbloquear la siguiente. Puedes volver a las anteriores con <kbd>F7</kbd> para mejorar tu marca. <kbd>F8</kbd> guarda solo el número de planta. Si <kbd>F9</kbd> te lleva a una planta aún bloqueada, jugarás en modo de práctica, fuera de la clasificación.</p>
+<h3 id="s11">Contraseña</h3><p>Para cambiar la contraseña de tu perfil, escribe la antigua y luego la nueva. Se distinguen mayúsculas y minúsculas.</p>
+<h3 id="s9">Clasificación</h3><p><kbd>F11</kbd> muestra los diez mejores jugadores. Gana quien haya completado más plantas. En caso de empate, se suman los mejores resultados de cada planta y gana quien haya dado menos pasos.</p>
+</section>
+<section id="using-help"><h2>Leer la guía</h2>
+<p>Abre esta guía con <kbd>F6</kbd>. El índice te lleva a cada tema. Con <kbd>F1</kbd> puedes consultar los controles sin salir del juego. En el editor verás los controles de edición.</p>
+<p id="s18">Desplázate con la rueda o con la barra de desplazamiento. Abre un enlace del índice para ir directamente a la sección que buscas.</p>
+</section>
+<section id="archive"><h2>Imágenes de la edición alemana de 1992</h2>
+<div class="gallery">
+<figure><img alt="" src="../images/livret-01.jpg"><figcaption>Pantalla de demostración de Banania para Windows.</figcaption></figure>
+<figure><img alt="" src="../images/livret-02.jpg"><figcaption>Menú de partida de la edición alemana.</figcaption></figure>
+<figure><img alt="" src="../images/livret-03.jpg"><figcaption>Menú de opciones de la edición alemana.</figcaption></figure>
+<figure><img alt="" src="../images/livret-04.jpg"><figcaption>Menú de ayuda de la edición alemana.</figcaption></figure>
+</div></section>
+<footer><a href="#s1">↑ Índice</a>Banana · Alejandro San Martin Lamas<br>Banania · Rüdiger Appel &amp; Markuß Golschinski · Data Becker, 1992</footer>
+</main></body></html>

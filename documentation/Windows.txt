@@ -1,0 +1,58 @@
+Banana pour Windows x64 et ARM64
+
+Extrayez tout le ZIP dans un même dossier, puis ouvrez Banana.exe. SDL3.dll
+et le dossier documentation accompagnent l’exécutable. Les niveaux, les sons
+et les images sont intégrés au jeu. Les notices HTML s’ouvrent hors ligne.
+
+Au premier lancement, Banana suit la langue de Windows si elle est prise en
+charge. F4 permet de choisir parmi treize langues. Le choix reste
+actif après la fermeture. Le son, le déplacement pas à pas, les graphismes
+améliorés et le mode facile avec souris sont aussi mémorisés. Les effets
+sonores utilisent la sortie audio sélectionnée par Windows.
+
+Les commandes de la barre Windows et celles dessinées dans le jeu agissent
+sur la même partie. Une commande grisée devient disponible lorsque son usage
+a un sens, par exemple Enregistrer après une progression à sauvegarder.
+F1 affiche les commandes. F6 ouvre la notice correspondant à la langue et au
+mode graphique. F12 affiche les crédits. F2 commence une partie. Ctrl+O ouvre
+une fiche et Ctrl+S enregistre. Les flèches déplacent Berti, Espace l’arrête en
+mode continu, F3 met en pause et R recommence l’étage.
+
+Options propose aussi Mode facile avec souris, décoché au départ. Une fois
+coché, cliquez sur une case du plateau : Berti s’y rend seul par le chemin le
+plus court. Il ne pousse une caisse que s’il peut la remettre en place, ou
+s’il connaît une solution de l’étage après la poussée. Il prévoit le trajet
+des monstres pour attendre le bon moment ou faire un détour, et renonce en le
+signalant si un monstre garde le passage trop longtemps. Les repères jaunes de
+la case choisie deviennent blancs quand il patiente à cause d’un monstre. Un
+clic sur Berti ou une flèche vous rend la main.
+
+En jeu, S cherche une solution courte et la montre sur une copie de la partie.
+Échap, Espace ou S rendent la main. Le classement et la progression restent
+intacts. Dans la palette de l’éditeur, S enregistre toujours une copie.
+
+V clôt l’essai en cours et le rejoue. Après le rejeu, vous revenez au début
+de l’étage. Déposez un fichier de rejeu sur la fenêtre pour
+le revoir. E ouvre l’éditeur d’étages. Les dossiers rejeux et etages se
+trouvent avec les préférences. Une manette reconnue par SDL peut aussi
+piloter le jeu. Vous pouvez la brancher pendant la partie.
+
+Le visage du bandeau s’enfonce à l’appui. Relâchez sur le visage pour lancer
+une partie depuis l’accueil ou recommencer l’étage en cours.
+Relâchez ailleurs pour annuler. Les flèches du bandeau permettent de passer
+d’un étage débloqué à l’autre.
+
+Les bords de la fenêtre conservent les proportions. Alt+Entrée bascule entre
+la fenêtre et le plein écran. Windows permet aussi d’agrandir la fenêtre avec
+le bouton de sa barre de titre. Une surface d’une autre proportion conserve
+le plateau entier et prolonge le gris de l’interface.
+
+Le nom de joueur et le mot de passe facultatif acceptent chacun jusqu’à
+24 caractères du jeu Windows-1252. Le nom est obligatoire, sans signe égal
+ni espace au début ou à la fin.
+
+Chaque compte Windows conserve ses réglages et ses fiches dans
+%APPDATA%\Banana\BananaFR. Le jeu y utilise banana.ini (ou banania.ini si
+présent), langue.txt et, pour F8/F9, etage.txt. Pour utiliser un ancien INI,
+travaillez sur sa copie et déposez-la dans la fenêtre. La commande Quitter
+ou Alt+F4 passe par la confirmation de sauvegarde lorsqu’elle est nécessaire.

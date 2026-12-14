@@ -1,0 +1,83 @@
+title Guia do jogo
+intro Um macaco fugiu e se escondeu no 51º andar de um depósito. Nos 50 andares por onde passou, deixou cascas de banana espalhadas pelo chão. Ajude Berti a recolher todas sem ser pego pelos monstros.
+s3 Primeiros passos
+start Pressione `Enter` na tela de abertura. Use as setas para mover Berti na horizontal ou na vertical. O contador da esquerda mostra o número de passos e o da direita indica o andar. Para recomeçar o andar, pressione `R` ou clique no rosto de Berti.
+help Pressione `F6` para abrir este guia e escolha um assunto no índice. Para consultar os controles sem sair do jogo, pressione `F1`. No editor, a mesma tecla mostra os comandos de edição.
+s1 Índice
+s17 Regras e peças
+piece1 Berti|Avançar uma casa conta como um passo, mesmo se você empurrar várias caixas de uma vez. Esperar não custa passos, mas os monstros continuam se movendo.
+piece2 Casca de banana|Passe por cima da casca para recolhê-la. Ninguém pode empurrá-la e os monstros não conseguem passar por ela. Deixe uma na entrada de um corredor para bloquear a passagem.
+piece3 Parede|Os blocos cinza são fixos. Vire uma esquina para sair do campo de visão de um monstro que está perseguindo você.
+piece4 Caixa leve|Você pode empurrar uma fila inteira de caixas azul-claras. Antes de bloquear uma passagem, pense em como voltar.
+piece5 Caixa pesada|Uma caixa azul-escura só se move se a casa logo atrás dela estiver livre. É possível empurrá-la com uma fila de caixas leves.
+piece6 Porta|Os blocos numerados são portas. Enquanto estão fechadas, também impedem a passagem dos monstros.
+piece7 Chave|Quando Berti pega uma chave, a porta de mesmo número se abre. Antes de pegar a chave, confira o que há do outro lado.
+piece8 Monstro verde|Persegue Berti assim que o vê, mas não consegue empurrar caixas. Se pegar Berti, você terá que recomeçar o andar.
+piece9 Monstro roxo|Também consegue empurrar caixas. Mesmo depois de pegar a última casca, evite os monstros até que o jogo confirme a vitória.
+s2 Teclado
+move Andar nas quatro direções ou parar o movimento contínuo.
+new Começar um novo jogo.
+pause Pausar ou retomar o jogo.
+opts Abrir as opções e escolher o idioma.
+mode Alternar entre o movimento passo a passo e o contínuo.
+floors Escolher um andar ou ir para o anterior ou o próximo.
+mark Marcar um andar ou voltar ao andar marcado.
+menus Abrir os menus, consultar a classificação ou ver os créditos.
+docs Consultar os controles ou abrir o guia ilustrado.
+media Ligar ou desligar o som com M e mudar os gráficos com G.
+retry Recomeçar o andar.
+solution Procurar uma solução a partir da posição atual.
+replay Rever a tentativa.
+editor Abrir o editor de andares.
+load Abrir um perfil salvo.
+save Salvar o progresso.
+full Alternar entre janela e tela cheia no Windows.
+quit Sair do jogo.
+input Mouse e controle
+s10 Escolher como se mover
+mouse Clique à esquerda, à direita, acima ou abaixo de Berti. No modo passo a passo, ele anda uma casa a cada clique. No modo contínuo, ele só para diante de um obstáculo ou quando você clica nele. No teclado, solte a seta no primeiro modo e pressione a barra de espaço no segundo.
+easy O modo fácil com mouse começa desativado. Ative-o nas opções com `F4` e clique em uma casa. Berti procura o caminho e busca as chaves de que precisa. Só empurra uma caixa se puder colocá-la de volta ou se souber como terminar o andar depois de empurrá-la. Os cantos amarelos do destino ficam brancos quando ele espera ou desvia de um monstro. Se não conseguir passar, o jogo avisa. Clique em Berti ou pressione uma seta para voltar a controlá-lo.
+pad Você pode conectar um controle a qualquer momento. Use o direcional ou o analógico esquerdo para se mover. `A` confirma, `B` e `X` param Berti, `B` fecha o menu e `Y` reinicia o andar. `Start` pausa o jogo, `Select` mostra os comandos e `LB` e `RB` mudam de andar.
+s4 Menus e comandos
+menu Use `F10` e as setas para navegar pelos menus. Confirme com `Enter` ou cancele com `Esc`. Em uma caixa de diálogo, `Tab` passa para o próximo campo.
+s5 Jogo
+s12 Novo jogo
+begin Com `F2`, você volta ao primeiro andar. Antes de começar outro jogo, salve seu progresso.
+s13 Pausa
+stop Pressione `F3` para parar Berti e os monstros ao mesmo tempo. Aproveite para planejar o caminho.
+s15 Salvar o jogo
+profile Depois de concluir um andar, salve seu progresso com um nome de jogador. A senha é opcional. Use `⌘S` no Mac ou `Ctrl+S` no Windows.
+limits O nome e a senha aceitam até 24 caracteres cada um na codificação Windows-1252. O nome é obrigatório e não pode ter o sinal = nem espaços no início ou no fim.
+s14 Abrir o jogo
+restore Pressione `⌘O` ou `Ctrl+O` para escolher seu perfil, digitar a senha, se houver, e voltar ao último andar alcançado.
+s7 Sair
+leave Salve o progresso que quiser manter antes de fechar o jogo com `⌘Q` ou `Alt+F4`.
+s6 Opções
+settings Ao abrir o jogo pela primeira vez, ele usa o primeiro idioma compatível da lista de preferências do sistema. Se não encontrar nenhum, usa o inglês. Com `F4`, você pode escolher entre 13 idiomas. O jogo guarda essa escolha. Com `G`, alterne entre os gráficos aprimorados e os clássicos. Isso também muda as ilustrações deste guia.
+s16 Som
+sound Pressione `M` para ligar ou desligar os efeitos sonoros.
+s8 Voltar a um andar
+bookmark Conclua um andar para liberar o próximo. Com `F7`, volte aos anteriores para tentar bater seu recorde. `F8` guarda apenas o número do andar. Se `F9` levar você a um andar ainda bloqueado, a tentativa será um treino e não contará para a classificação.
+s11 Senha
+password Para trocar a senha do perfil, digite a antiga e depois a nova. Letras maiúsculas e minúsculas são diferentes.
+s9 Classificação
+scores Pressione `F11` para ver os dez melhores jogadores. Quem concluiu mais andares fica na frente. Em caso de empate, somam-se os melhores resultados de cada andar e vence quem deu menos passos.
+solve Ver uma solução
+search Durante o jogo, pressione `S` para buscar um caminho a partir da posição atual. A demonstração é feita em uma cópia da partida. A busca dá preferência aos caminhos com menos passos e, em caso de empate, aos que exigem menos turnos.
+proof O jogo avisa quando consegue provar que não há caminho com menos passos. Mesmo que a busca não encontre um caminho, o andar ainda pode ter solução. Pressione `S`, `Esc` ou a barra de espaço para retomar o jogo no mesmo instante. Seus recordes e seu progresso ficam intactos.
+watch Repetições
+film Com `V`, reveja a tentativa atual ou a última que terminou ou abandonou. Os monstros repetem os mesmos movimentos. Pressione `V` para rever desde o início ou `Esc` ou a barra de espaço para parar. Os arquivos de texto ficam na pasta `rejeux` das preferências. Arraste um deles para a janela para assistir sem afetar a classificação.
+return Se você pressionar `V` durante o jogo, a tentativa atual termina. Ao sair da repetição, você volta ao início do andar.
+edit Editor de andares
+paint Pressione `E` e escolha uma peça na paleta. Clique para colocá-la, arraste para preencher várias casas e use o botão direito para apagar. Para testar o andar, você precisa de um único Berti e de pelo menos uma casca.
+keys As setas movem o cursor. `PgUp`, `PgDn` e `Tab` trocam a peça. Use `Enter` ou a barra de espaço para colocá-la e `Del` ou `Backspace` para apagá-la. `Z` desfaz a última ação e `N` cria um novo andar.
+test Com `T`, teste o andar sem entrar na classificação. Durante o teste, `R` reinicia e `E` volta ao editor. No editor, `V` verifica se dá para recolher todas as cascas sem simular a perseguição dos monstros. A verificação pode terminar sem uma resposta definitiva.
+files Com a paleta aberta, `S` salva uma cópia na pasta `etages` e `O` abre essa pasta. Arraste um arquivo de andar para a janela para editá-lo. Saia do editor com `E` ou `Esc`. A última edição fica guardada.
+editpad No controle, `LB` e `RB` trocam a peça, `A` coloca, `X` apaga, `Y` inicia o teste, `Start` verifica o andar e `B` sai. Durante um teste, `Select` volta ao editor.
+using-help Como consultar o guia
+scroll Use a roda do mouse ou a barra de rolagem para ler o restante da página. Clique em um link no índice para ir direto ao assunto desejado.
+archive Imagens da edição alemã de 1992
+fig1 Tela de demonstração de Banania para Windows.
+fig2 Menu do jogo na edição alemã.
+fig3 Menu de opções na edição alemã.
+fig4 Menu de ajuda na edição alemã.

@@ -1,0 +1,23 @@
+[package]
+name = "banana-sdl-platform"
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+license = "MIT"
+authors = ["Alejandro San Martin Lamas"]
+homepage = "https://github.com/alejandrosml"
+
+[dependencies]
+sdl3 = "=0.23.0"
+
+# Déclarations Win32 générées par Microsoft : aucune ligne unsafe de plus dans le jeu.
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "=0.61.2"
+features = [
+    "Win32_Foundation",
+    "Win32_System_Power",
+    "Win32_System_SystemServices",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]

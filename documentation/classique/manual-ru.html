@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana · Руководство по игре</title><style>
+:root{--ink:#172a2c;--green:#145b55;--line:#c5d5ce;--tint:#eef4f0;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:2.6rem 3.4rem 4rem;background:#fffefa;overflow-wrap:anywhere}
+header{border-top:5px solid var(--green);padding-top:1rem}header b{color:var(--green)}
+h1,h2,h3{line-height:1.24;text-wrap:balance}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0}h2{font-size:1.8rem;margin:0 0 .7em}
+h3{font-size:1.2rem;margin:1.25em 0 .4em}p{margin:.65em 0}a{color:var(--green);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.5rem}
+nav{background:var(--tint);padding:1.1rem 1.3rem;border-left:4px solid var(--green);margin:1.3rem 0}
+nav ul,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1em}
+nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:.12em 0}
+kbd{font: .88em ui-monospace,Menlo,Consolas,monospace;padding:.1em .3em;border:1px solid #bec9c5;border-radius:.2em;background:#fafbf8;white-space:nowrap;line-height:2}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:.36em .55em;border-bottom:1px solid var(--line)}
+th{width:36%;background:var(--tint);font-weight:400}.piece{display:grid;grid-template-columns:2rem 1fr;gap:.45rem}
+.piece img{margin-top:.15rem}figure{margin:.7rem 0}figure img{max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption,footer{font-size:.91em;color:#43575b}footer a{float:right}a:focus-visible{outline:3px solid #a34a10}
+@media(max-width:600px){main{padding:1rem 1.1rem 2rem}nav ul,.gallery{grid-template-columns:1fr}h2{font-size:1.5rem}th,td{padding:.35rem}}
+@media print{body,main{background:white}main{max-width:none;padding:0;font:10.5pt/1.44 Georgia,serif}h1{font-size:26pt}h2{font-size:17pt}a{color:inherit}h2,h3{break-after:avoid}figure,tr,.piece{break-inside:avoid}figure img{max-height:68mm}}
+</style></head>
+<body><main><header><b>Banana</b><h1>Руководство по игре</h1><p>Сбежавшая обезьяна прячется на 51-м этаже склада. На всех 50 этажах по пути наверх она разбросала банановую кожуру. Помогите Berti собрать её и не попасться монстрам.</p></header>
+<section id="s3"><h2>С чего начать</h2>
+<p>На заставке нажмите <kbd>Enter</kbd>. Стрелками перемещайте Berti по горизонтали или вертикали. Слева над полем показано число шагов, справа — номер этажа. Чтобы начать этаж заново, нажмите <kbd>R</kbd> или щёлкните по портрету Berti.</p>
+</section>
+<nav id="s1" aria-labelledby="index"><h2 id="index">Оглавление</h2><ul>
+<li><a href="#s3">С чего начать</a></li>
+<li><a href="#s17">Правила игры и объекты на поле</a></li>
+<li><a href="#s2">Клавиатура</a></li>
+<li><a href="#input">Мышь и геймпад</a></li>
+<li><a href="#solve">Просмотр решения</a></li>
+<li><a href="#watch">Повторы</a></li>
+<li><a href="#edit">Редактор этажей</a></li>
+<li><a href="#s4">Меню и команды</a></li>
+<li><a href="#s5">Игра</a></li>
+<li><a href="#s6">Настройки</a></li>
+<li><a href="#using-help">Как пользоваться руководством</a></li>
+<li><a href="#archive">Иллюстрации из немецкого издания 1992 года</a></li>
+</ul></nav>
+<section id="s17"><h2>Правила игры и объекты на поле</h2>
+<p class="piece"><img alt="" src="../images/aide-01.png" width="28" height="28"><span><strong>Berti</strong> · Перемещение на одну клетку считается одним шагом, даже если вы толкаете сразу несколько ящиков. Пока вы стоите, число шагов не растёт, но монстры продолжают двигаться.</span></p>
+<p class="piece"><img alt="" src="../images/aide-02.png" width="28" height="28"><span><strong>Банановая кожура</strong> · Чтобы подобрать кожуру, наступите на неё. Сдвинуть её нельзя, а монстры не могут через неё пройти. Оставьте кожуру у входа в коридор, чтобы преградить им путь.</span></p>
+<p class="piece"><img alt="" src="../images/aide-03.png" width="28" height="28"><span><strong>Стена</strong> · Серые блоки неподвижны. Чтобы преследующий вас монстр потерял вас из виду, заверните за угол.</span></p>
+<p class="piece"><img alt="" src="../images/aide-04.png" width="28" height="28"><span><strong>Лёгкий ящик</strong> · Можно толкать целый ряд голубых ящиков. Прежде чем перекрыть проход, подумайте, как будете возвращаться.</span></p>
+<p class="piece"><img alt="" src="../images/aide-05.png" width="28" height="28"><span><strong>Тяжёлый ящик</strong> · Тёмно-синий ящик сдвинется, только если клетка сразу за ним свободна. Его можно толкать и через ряд лёгких ящиков.</span></p>
+<p class="piece"><img alt="" src="../images/aide-06.png" width="28" height="28"><span><strong>Дверь</strong> · Блоки с номерами — это двери. Пока они закрыты, монстры тоже не могут пройти.</span></p>
+<p class="piece"><img alt="" src="../images/aide-07.png" width="28" height="28"><span><strong>Ключ</strong> · Когда Berti подбирает ключ, открывается дверь с тем же номером. Сначала посмотрите, кто за ней.</span></p>
+<p class="piece"><img alt="" src="../images/aide-08.png" width="28" height="28"><span><strong>Зелёный монстр</strong> · Заметив Berti, бросается за ним в погоню, но не умеет толкать ящики. Если монстр поймает Berti, придётся начать этаж заново.</span></p>
+<p class="piece"><img alt="" src="../images/aide-09.png" width="28" height="28"><span><strong>Фиолетовый монстр</strong> · Умеет толкать ящики. Даже подобрав последнюю кожуру, избегайте встречи с монстрами, пока игра не засчитает победу.</span></p>
+</section>
+<section id="s2"><h2>Клавиатура</h2>
+<table aria-label="Клавиатура">
+<tr><th scope="row"><kbd>← ↑ ↓ →</kbd> / <kbd>Space</kbd></th><td>Выбрать одно из четырёх направлений или остановить непрерывное движение.</td></tr>
+<tr><th scope="row"><kbd>F2</kbd> / <kbd>⌘N</kbd> / <kbd>Ctrl+N</kbd></th><td>Начать новую игру.</td></tr>
+<tr><th scope="row"><kbd>F3</kbd> / <kbd>P</kbd></th><td>Приостановить или продолжить игру.</td></tr>
+<tr><th scope="row"><kbd>F4</kbd></th><td>Открыть настройки и выбрать язык.</td></tr>
+<tr><th scope="row"><kbd>F5</kbd> / <kbd>Tab</kbd></th><td>Переключиться между пошаговым и непрерывным движением.</td></tr>
+<tr><th scope="row"><kbd>F7</kbd> / <kbd>PgUp</kbd> / <kbd>PgDn</kbd></th><td>Выбрать этаж или перейти на предыдущий или следующий.</td></tr>
+<tr><th scope="row"><kbd>F8</kbd> / <kbd>F9</kbd></th><td>Запомнить этаж или вернуться на отмеченный этаж.</td></tr>
+<tr><th scope="row"><kbd>F10</kbd> / <kbd>F11</kbd> / <kbd>F12</kbd></th><td>Открыть меню, посмотреть таблицу рекордов или сведения об игре.</td></tr>
+<tr><th scope="row"><kbd>F1</kbd> / <kbd>F6</kbd></th><td>Посмотреть подсказку по управлению или открыть руководство с иллюстрациями.</td></tr>
+<tr><th scope="row"><kbd>M</kbd> / <kbd>G</kbd></th><td>Включить или выключить звук клавишей M, сменить графику клавишей G.</td></tr>
+<tr><th scope="row"><kbd>R</kbd></th><td>Начать этаж заново.</td></tr>
+<tr><th scope="row"><kbd>S</kbd></th><td>Найти решение из текущего положения.</td></tr>
+<tr><th scope="row"><kbd>V</kbd></th><td>Посмотреть повтор попытки.</td></tr>
+<tr><th scope="row"><kbd>E</kbd></th><td>Открыть редактор этажей.</td></tr>
+<tr><th scope="row"><kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd></th><td>Открыть сохранённый профиль.</td></tr>
+<tr><th scope="row"><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd></th><td>Сохранить прогресс.</td></tr>
+<tr><th scope="row"><kbd>Alt+Enter</kbd></th><td>Переключиться между оконным и полноэкранным режимами в Windows.</td></tr>
+<tr><th scope="row"><kbd>⌘Q</kbd> / <kbd>Ctrl+Q</kbd> / <kbd>Alt+F4</kbd></th><td>Выйти из игры.</td></tr>
+</table></section>
+<section id="input"><h2>Мышь и геймпад</h2>
+<h3 id="s10">Режимы движения</h3><p>Щёлкните слева, справа, выше или ниже Berti. В пошаговом режиме каждый щелчок перемещает его на одну клетку. В непрерывном режиме Berti идёт до препятствия или до щелчка по нему. При игре на клавиатуре в первом случае отпустите стрелку, во втором нажмите пробел.</p>
+<p>По умолчанию лёгкий режим с мышью выключен. Включите его в настройках по <kbd>F4</kbd> и щёлкните по нужной клетке. Berti сам ищет путь и собирает ключи. Он толкает ящик, только если сможет вернуть его на место или знает, как после этого пройти этаж. Жёлтые уголки выбранной клетки становятся белыми, когда Berti ждёт или уклоняется от монстра. Если пройти не удастся, игра сообщит об этом. Чтобы снова управлять Berti, щёлкните по нему или нажмите стрелку.</p>
+<p>Подключить геймпад можно в любой момент. Для движения используйте крестовину или левый стик. Кнопка <kbd>A</kbd> подтверждает выбор, <kbd>B</kbd> или <kbd>X</kbd> останавливает Berti, <kbd>B</kbd> закрывает меню, <kbd>Y</kbd> начинает этаж заново. Кнопка <kbd>Start</kbd> ставит игру на паузу, <kbd>Select</kbd> показывает подсказку, а <kbd>LB</kbd> и <kbd>RB</kbd> переключают этажи.</p>
+</section>
+<section id="solve"><h2>Просмотр решения</h2>
+<p>Во время игры нажмите <kbd>S</kbd>, чтобы найти путь из текущего положения. Игра покажет решение на копии партии. При поиске предпочтение отдаётся маршрутам с меньшим числом шагов, а при равенстве — с меньшим числом ходов.</p>
+<p>Игра сообщит, если удастся доказать, что пройти этаж за меньшее число шагов невозможно. Если поиск не дал результата, решение всё же может существовать. Нажмите <kbd>S</kbd>, <kbd>Esc</kbd> или пробел, чтобы вернуться к тому же моменту игры. Рекорды и прогресс сохранятся без изменений.</p>
+</section>
+<section id="watch"><h2>Повторы</h2>
+<p>Если нажать <kbd>V</kbd> во время игры, текущая попытка завершится. После просмотра вы вернётесь в начало этажа.</p>
+<p>Нажмите <kbd>V</kbd>, чтобы посмотреть текущую попытку или последнюю завершённую либо прерванную попытку. Движения монстров тоже повторятся в точности. Нажмите <kbd>V</kbd> ещё раз для просмотра с начала или <kbd>Esc</kbd> либо пробел для остановки. Текстовые файлы повторов находятся в папке <kbd>rejeux</kbd> в каталоге настроек. Перетащите файл в окно игры, чтобы посмотреть повтор. Это не повлияет на рейтинг.</p>
+</section>
+<section id="edit"><h2>Редактор этажей</h2>
+<p>Нажмите <kbd>E</kbd> и выберите объект на палитре. Щёлкните по клетке, чтобы поставить его, или проведите мышью с зажатой кнопкой, чтобы заполнить несколько клеток. Правая кнопка стирает объект. Для проверки в игре на поле должен быть ровно один Berti и хотя бы одна банановая кожура.</p>
+<p>Перемещайте курсор стрелками. Клавиши <kbd>PgUp</kbd>, <kbd>PgDn</kbd> и <kbd>Tab</kbd> меняют объект. Чтобы поставить его, нажмите <kbd>Enter</kbd> или пробел, чтобы стереть — <kbd>Del</kbd> или <kbd>Backspace</kbd>. Клавиша <kbd>Z</kbd> отменяет последнее действие, а <kbd>N</kbd> создаёт новый этаж.</p>
+<p>Клавиша <kbd>T</kbd> запускает пробную игру без учёта в рейтинге. Во время пробы <kbd>R</kbd> начинает этаж заново, а <kbd>E</kbd> возвращает в редактор. В редакторе клавиша <kbd>V</kbd> проверяет, можно ли собрать всю кожуру без учёта погони монстров. Иногда проверка не даёт определённого ответа.</p>
+<p>Когда открыта палитра, клавиша <kbd>S</kbd> сохраняет копию в папке <kbd>etages</kbd>, а <kbd>O</kbd> открывает эту папку. Для редактирования перетащите файл этажа в окно игры. Нажмите <kbd>E</kbd> или <kbd>Esc</kbd>, чтобы выйти из редактора. Последний вариант этажа сохранится.</p>
+<p>На геймпаде кнопки <kbd>LB</kbd> и <kbd>RB</kbd> меняют объект, <kbd>A</kbd> ставит его, <kbd>X</kbd> стирает, <kbd>Y</kbd> запускает пробную игру, <kbd>Start</kbd> проверяет этаж, а <kbd>B</kbd> закрывает редактор. Во время пробной игры <kbd>Select</kbd> возвращает в редактор.</p>
+</section>
+<section id="s4"><h2>Меню и команды</h2>
+<p>Откройте меню клавишей <kbd>F10</kbd> и выберите команду стрелками. Нажмите <kbd>Enter</kbd> для подтверждения или <kbd>Esc</kbd> для отмены. В диалоговом окне переходите между полями клавишей <kbd>Tab</kbd>.</p>
+</section>
+<section id="s5"><h2>Игра</h2>
+<h3 id="s12">Новая игра</h3><p>Нажмите <kbd>F2</kbd>, чтобы начать с первого этажа. Не забудьте сначала сохранить текущий прогресс.</p>
+<h3 id="s13">Пауза</h3><p>Нажмите <kbd>F3</kbd>, чтобы остановить и Berti, и монстров. Так можно спокойно обдумать маршрут.</p>
+<h3 id="s15">Сохранение игры</h3><p>Пройдя этаж, сохраните прогресс под именем игрока. Пароль указывать необязательно. На Mac нажмите <kbd>⌘S</kbd>, в Windows — <kbd>Ctrl+S</kbd>.</p>
+<p>Для имени и пароля используйте латинские буквы и цифры, не более 24 символов в каждом поле. Формат сохранений Windows-1252 не поддерживает кириллицу. Имя обязательно. В нём нельзя ставить знак = или пробелы в начале и конце.</p>
+<h3 id="s14">Загрузка игры</h3><p>Нажмите <kbd>⌘O</kbd> или <kbd>Ctrl+O</kbd>, выберите профиль и введите пароль, если он задан. Игра продолжится с последнего открытого этажа.</p>
+<h3 id="s7">Выход</h3><p>Сохраните прогресс, прежде чем закрыть игру сочетанием <kbd>⌘Q</kbd> или <kbd>Alt+F4</kbd>.</p>
+</section>
+<section id="s6"><h2>Настройки</h2>
+<p>При первом запуске игра выбирает первый поддерживаемый язык из списка языков системы. Если ни один из них не подходит, игра запускается на английском. Нажмите <kbd>F4</kbd> и выберите один из 13 языков. Игра запомнит ваш выбор. Клавиша <kbd>G</kbd> переключает улучшенную и классическую графику, в том числе на иллюстрациях в этом руководстве.</p>
+<h3 id="s16">Звук</h3><p>Нажмите <kbd>M</kbd>, чтобы включить или выключить звуковые эффекты.</p>
+<h3 id="s8">Возвращение на этаж</h3><p>Пройдите этаж, чтобы открыть следующий. Клавиша <kbd>F7</kbd> позволяет вернуться на прежние этажи и улучшить результат. Клавиша <kbd>F8</kbd> запоминает только номер этажа. Если по <kbd>F9</kbd> вы попадёте на ещё не открытый этаж, попытка будет тренировочной и не повлияет на рейтинг.</p>
+<h3 id="s11">Пароль</h3><p>Чтобы сменить пароль профиля, введите старый пароль, затем новый. Строчные и прописные буквы различаются.</p>
+<h3 id="s9">Таблица рекордов</h3><p>Нажмите <kbd>F11</kbd>, чтобы увидеть десять лучших игроков. Выше стоит тот, кто прошёл больше этажей. При равенстве сравнивается сумма лучших результатов по этажам. Побеждает тот, кто сделал меньше шагов.</p>
+</section>
+<section id="using-help"><h2>Как пользоваться руководством</h2>
+<p>Нажмите <kbd>F6</kbd>, чтобы открыть это руководство. Выберите тему в оглавлении. Клавиша <kbd>F1</kbd> показывает подсказку по управлению прямо в игре. В редакторе она показывает команды редактора.</p>
+<p id="s18">Прокручивайте страницу колёсиком мыши или полосой прокрутки. Выберите ссылку в оглавлении, чтобы сразу перейти к нужной теме.</p>
+</section>
+<section id="archive"><h2>Иллюстрации из немецкого издания 1992 года</h2>
+<div class="gallery">
+<figure><img alt="" src="../images/livret-01.jpg"><figcaption>Демонстрация Banania для Windows.</figcaption></figure>
+<figure><img alt="" src="../images/livret-02.jpg"><figcaption>Меню игры в немецком издании.</figcaption></figure>
+<figure><img alt="" src="../images/livret-03.jpg"><figcaption>Меню настроек в немецком издании.</figcaption></figure>
+<figure><img alt="" src="../images/livret-04.jpg"><figcaption>Меню справки в немецком издании.</figcaption></figure>
+</div></section>
+<footer><a href="#s1">↑ Оглавление</a>Banana · Alejandro San Martin Lamas<br>Banania · Rüdiger Appel &amp; Markuß Golschinski · Data Becker, 1992</footer>
+</main></body></html>

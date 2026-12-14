@@ -1,0 +1,8 @@
+BANANA-REJEU 1
+version 1.5.8
+etage 1
+graine 00199201
+clignement 0
+gestes
+R U6 R2 D6 R4 D6 R2 U6 R4 U6 R2 D6 R3 .
+fin reussi 54 3b3e886e

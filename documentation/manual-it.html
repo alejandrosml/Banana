@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana · Guida al gioco</title><style>
+:root{--ink:#172a2c;--green:#145b55;--line:#c5d5ce;--tint:#eef4f0;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:2.6rem 3.4rem 4rem;background:#fffefa;overflow-wrap:anywhere}
+header{border-top:5px solid var(--green);padding-top:1rem}header b{color:var(--green)}
+h1,h2,h3{line-height:1.24;text-wrap:balance}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0}h2{font-size:1.8rem;margin:0 0 .7em}
+h3{font-size:1.2rem;margin:1.25em 0 .4em}p{margin:.65em 0}a{color:var(--green);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.5rem}
+nav{background:var(--tint);padding:1.1rem 1.3rem;border-left:4px solid var(--green);margin:1.3rem 0}
+nav ul,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1em}
+nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:.12em 0}
+kbd{font: .88em ui-monospace,Menlo,Consolas,monospace;padding:.1em .3em;border:1px solid #bec9c5;border-radius:.2em;background:#fafbf8;white-space:nowrap;line-height:2}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:.36em .55em;border-bottom:1px solid var(--line)}
+th{width:36%;background:var(--tint);font-weight:400}.piece{display:grid;grid-template-columns:2rem 1fr;gap:.45rem}
+.piece img{margin-top:.15rem}figure{margin:.7rem 0}figure img{max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption,footer{font-size:.91em;color:#43575b}footer a{float:right}a:focus-visible{outline:3px solid #a34a10}
+@media(max-width:600px){main{padding:1rem 1.1rem 2rem}nav ul,.gallery{grid-template-columns:1fr}h2{font-size:1.5rem}th,td{padding:.35rem}}
+@media print{body,main{background:white}main{max-width:none;padding:0;font:10.5pt/1.44 Georgia,serif}h1{font-size:26pt}h2{font-size:17pt}a{color:inherit}h2,h3{break-after:avoid}figure,tr,.piece{break-inside:avoid}figure img{max-height:68mm}}
+</style></head>
+<body><main><header><b>Banana</b><h1>Guida al gioco</h1><p>Una scimmia è scappata e si è nascosta al 51º piano di un magazzino. Ha lasciato bucce di banana su tutti i 50 piani sottostanti. Aiuta Berti a raccoglierle senza farsi catturare.</p></header>
+<section id="s3"><h2>Per cominciare</h2>
+<p>Premi <kbd>Enter</kbd> nella schermata iniziale. Le frecce fanno muovere Berti in orizzontale o in verticale. Il contatore a sinistra indica i passi, quello a destra il piano. Per ricominciare il piano premi <kbd>R</kbd> o fai clic sul viso di Berti.</p>
+</section>
+<nav id="s1" aria-labelledby="index"><h2 id="index">Indice</h2><ul>
+<li><a href="#s3">Per cominciare</a></li>
+<li><a href="#s17">Regole ed elementi del gioco</a></li>
+<li><a href="#s2">Tastiera</a></li>
+<li><a href="#input">Mouse e controller</a></li>
+<li><a href="#solve">Vedere una soluzione</a></li>
+<li><a href="#watch">Rivedere un tentativo</a></li>
+<li><a href="#edit">Editor dei piani</a></li>
+<li><a href="#s4">Menu e comandi</a></li>
+<li><a href="#s5">Partita</a></li>
+<li><a href="#s6">Opzioni</a></li>
+<li><a href="#using-help">Consultare la guida</a></li>
+<li><a href="#archive">Immagini dell’edizione tedesca del 1992</a></li>
+</ul></nav>
+<section id="s17"><h2>Regole ed elementi del gioco</h2>
+<p class="piece"><img alt="" src="images/aide-01.svg" width="28" height="28"><span><strong>Berti</strong> · Ogni casella percorsa vale un passo, anche se spingi più casse insieme. Aspettare non costa passi, ma i mostri continuano a muoversi.</span></p>
+<p class="piece"><img alt="" src="images/aide-02.svg" width="28" height="28"><span><strong>Buccia</strong> · Passaci sopra per raccoglierla. Nessuno può spostarla e i mostri non possono oltrepassarla. Lasciandone una all’imbocco di un corridoio puoi bloccare il passaggio.</span></p>
+<p class="piece"><img alt="" src="images/aide-03.svg" width="28" height="28"><span><strong>Muro</strong> · I blocchi grigi sono fissi. Svolta dietro un angolo per sfuggire alla vista di un mostro che ti insegue.</span></p>
+<p class="piece"><img alt="" src="images/aide-04.svg" width="28" height="28"><span><strong>Cassa leggera</strong> · Puoi spingere un’intera fila di casse azzurre. Prima di chiudere un passaggio, pensa a come tornare indietro.</span></p>
+<p class="piece"><img alt="" src="images/aide-05.svg" width="28" height="28"><span><strong>Cassa pesante</strong> · Puoi spostare una cassa blu scuro solo se la casella subito oltre è libera. Puoi anche spingerla con una fila di casse leggere.</span></p>
+<p class="piece"><img alt="" src="images/aide-06.svg" width="28" height="28"><span><strong>Porta</strong> · I blocchi numerati sono porte. Finché restano chiuse, tengono a bada anche i mostri.</span></p>
+<p class="piece"><img alt="" src="images/aide-07.svg" width="28" height="28"><span><strong>Chiave</strong> · Raccogliendo una chiave apri la porta con lo stesso numero. Prima guarda chi c’è dall’altra parte.</span></p>
+<p class="piece"><img alt="" src="images/aide-08.svg" width="28" height="28"><span><strong>Mostro verde</strong> · Ti insegue quando ti vede, ma non è in grado di spingere le casse. Se ti prende devi ricominciare il piano.</span></p>
+<p class="piece"><img alt="" src="images/aide-09.svg" width="28" height="28"><span><strong>Mostro viola</strong> · Può spingere le casse anche lui. Dopo aver raccolto l’ultima buccia devi ancora evitare la cattura finché il gioco non conferma la vittoria.</span></p>
+</section>
+<section id="s2"><h2>Tastiera</h2>
+<table aria-label="Tastiera">
+<tr><th scope="row"><kbd>← ↑ ↓ →</kbd> / <kbd>Space</kbd></th><td>Muoversi nelle quattro direzioni o fermare la marcia continua.</td></tr>
+<tr><th scope="row"><kbd>F2</kbd> / <kbd>⌘N</kbd> / <kbd>Ctrl+N</kbd></th><td>Iniziare una nuova partita.</td></tr>
+<tr><th scope="row"><kbd>F3</kbd> / <kbd>P</kbd></th><td>Mettere in pausa o riprendere la partita.</td></tr>
+<tr><th scope="row"><kbd>F4</kbd></th><td>Aprire le opzioni e scegliere la lingua.</td></tr>
+<tr><th scope="row"><kbd>F5</kbd> / <kbd>Tab</kbd></th><td>Passare dal movimento a passi singoli a quello continuo e viceversa.</td></tr>
+<tr><th scope="row"><kbd>F7</kbd> / <kbd>PgUp</kbd> / <kbd>PgDn</kbd></th><td>Scegliere un piano o passare al precedente o al successivo.</td></tr>
+<tr><th scope="row"><kbd>F8</kbd> / <kbd>F9</kbd></th><td>Segnare un piano o tornare a quello segnato.</td></tr>
+<tr><th scope="row"><kbd>F10</kbd> / <kbd>F11</kbd> / <kbd>F12</kbd></th><td>Aprire i menu, consultare la classifica o vedere i crediti.</td></tr>
+<tr><th scope="row"><kbd>F1</kbd> / <kbd>F6</kbd></th><td>Vedere i comandi o aprire la guida illustrata.</td></tr>
+<tr><th scope="row"><kbd>M</kbd> / <kbd>G</kbd></th><td>Attivare o disattivare l’audio con M e cambiare grafica con G.</td></tr>
+<tr><th scope="row"><kbd>R</kbd></th><td>Ricominciare il piano.</td></tr>
+<tr><th scope="row"><kbd>S</kbd></th><td>Cercare una soluzione dalla posizione attuale.</td></tr>
+<tr><th scope="row"><kbd>V</kbd></th><td>Rivedere il tentativo.</td></tr>
+<tr><th scope="row"><kbd>E</kbd></th><td>Aprire l’editor dei piani.</td></tr>
+<tr><th scope="row"><kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd></th><td>Caricare un profilo.</td></tr>
+<tr><th scope="row"><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd></th><td>Salvare i progressi.</td></tr>
+<tr><th scope="row"><kbd>Alt+Enter</kbd></th><td>Alternare finestra e schermo intero in Windows.</td></tr>
+<tr><th scope="row"><kbd>⌘Q</kbd> / <kbd>Ctrl+Q</kbd> / <kbd>Alt+F4</kbd></th><td>Uscire dal gioco.</td></tr>
+</table></section>
+<section id="input"><h2>Mouse e controller</h2>
+<h3 id="s10">Scegliere come muoversi</h3><p>Fai clic a sinistra, a destra, sopra o sotto Berti. A passi singoli si sposta di una casella per clic. In marcia continua si ferma solo davanti a un ostacolo o se fai clic su di lui. Con la tastiera, rilascia la freccia nel primo caso e premi la barra spaziatrice nel secondo.</p>
+<p>All’inizio la modalità facile con il mouse è disattivata. Attivala nelle opzioni con <kbd>F4</kbd>, poi fai clic su una casella. Berti trova la strada, raccoglie le chiavi e spinge una cassa solo se sa rimetterla a posto o conosce una soluzione dopo la spinta. I quattro angoli gialli della destinazione diventano bianchi quando aspetta o schiva un mostro. Se non riesce a passare, il gioco ti avverte. Per riprendere il controllo fai clic su Berti o premi una freccia.</p>
+<p>Puoi collegare un controller in qualsiasi momento. Muoviti con la croce direzionale o la levetta sinistra. <kbd>A</kbd> conferma, <kbd>B</kbd> e <kbd>X</kbd> fermano Berti, <kbd>B</kbd> chiude il menu e <kbd>Y</kbd> fa ricominciare il piano. <kbd>Start</kbd> mette in pausa, <kbd>Select</kbd> mostra i comandi e <kbd>LB</kbd> e <kbd>RB</kbd> cambiano piano.</p>
+</section>
+<section id="solve"><h2>Vedere una soluzione</h2>
+<p>Durante la partita premi <kbd>S</kbd> per cercare un percorso dalla posizione attuale. La dimostrazione si svolge su una copia della partita. La ricerca privilegia i percorsi con meno passi e poi quelli con meno turni.</p>
+<p>Il gioco segnala quando ha dimostrato che non esistono percorsi con meno passi. Anche se la ricerca non trova nulla, il piano potrebbe avere una soluzione. Premi <kbd>S</kbd>, <kbd>Esc</kbd> o la barra spaziatrice per riprendere la partita dallo stesso istante. Record e progressi restano invariati.</p>
+</section>
+<section id="watch"><h2>Rivedere un tentativo</h2>
+<p>Se premi <kbd>V</kbd> durante la partita, il tentativo in corso si conclude. Al termine della riproduzione tornerai all’inizio del piano.</p>
+<p>Con <kbd>V</kbd> puoi rivedere il tentativo in corso o l’ultimo che hai concluso o abbandonato. Anche i mostri ripetono gli stessi movimenti. Premi di nuovo <kbd>V</kbd> per ripartire dall’inizio, oppure <kbd>Esc</kbd> o la barra spaziatrice per interrompere la riproduzione. I file di testo sono salvati nella cartella <kbd>rejeux</kbd> delle preferenze. Trascinane uno sulla finestra per guardarlo senza modificare la classifica.</p>
+</section>
+<section id="edit"><h2>Editor dei piani</h2>
+<p>Premi <kbd>E</kbd> e scegli un elemento dalla tavolozza. Fai clic per posarlo o trascina per riempire più caselle. Il tasto destro cancella. Per provare il piano servono un solo Berti e almeno una buccia.</p>
+<p>Le frecce spostano il cursore. <kbd>PgUp</kbd>, <kbd>PgDn</kbd> e <kbd>Tab</kbd> cambiano elemento. <kbd>Enter</kbd> o la barra spaziatrice lo posano e <kbd>Del</kbd> o <kbd>Backspace</kbd> lo cancellano. <kbd>Z</kbd> annulla l’ultima azione e <kbd>N</kbd> crea un nuovo piano.</p>
+<p>Con <kbd>T</kbd> puoi provare il piano fuori classifica. Durante la prova, <kbd>R</kbd> ricomincia e <kbd>E</kbd> torna all’editor. Nell’editor, <kbd>V</kbd> verifica se è possibile raccogliere tutte le bucce senza simulare l’inseguimento dei mostri. La verifica può terminare senza un risultato certo.</p>
+<p>Nella tavolozza, <kbd>S</kbd> salva una copia nella cartella <kbd>etages</kbd> e <kbd>O</kbd> la apre. Trascina un file sulla finestra per modificarne il piano. Esci dall’editor con <kbd>E</kbd> o <kbd>Esc</kbd>. Alla riapertura ritroverai l’ultimo piano modificato.</p>
+<p>Sul controller, <kbd>LB</kbd> e <kbd>RB</kbd> cambiano elemento, <kbd>A</kbd> lo posa, <kbd>X</kbd> lo cancella, <kbd>Y</kbd> avvia la prova, <kbd>Start</kbd> verifica il piano e <kbd>B</kbd> esce. Durante una prova, <kbd>Select</kbd> torna all’editor.</p>
+</section>
+<section id="s4"><h2>Menu e comandi</h2>
+<p>Premi <kbd>F10</kbd> e usa le frecce per esplorare i menu. Conferma con <kbd>Enter</kbd> o annulla con <kbd>Esc</kbd>. Nelle finestre di dialogo, <kbd>Tab</kbd> passa al campo successivo.</p>
+</section>
+<section id="s5"><h2>Partita</h2>
+<h3 id="s12">Nuova partita</h3><p>Con <kbd>F2</kbd> ricominci dal primo piano. Prima di farlo, salva i progressi della partita in corso.</p>
+<h3 id="s13">Pausa</h3><p>Con <kbd>F3</kbd> fermi sia Berti sia i mostri. Approfittane per studiare il percorso.</p>
+<h3 id="s15">Salvare la partita</h3><p>Una volta completato un piano, salva i progressi con il tuo nome di giocatore. La password è facoltativa. Su Mac premi <kbd>⌘S</kbd>, su Windows <kbd>Ctrl+S</kbd>.</p>
+<p>Il nome e la password possono contenere fino a 24 caratteri ciascuno nella codifica Windows-1252. Il nome è obbligatorio e non può contenere il segno = né spazi iniziali o finali.</p>
+<h3 id="s14">Caricare la partita</h3><p>Premi <kbd>⌘O</kbd> o <kbd>Ctrl+O</kbd> per scegliere il profilo, inserire l’eventuale password e tornare all’ultimo piano raggiunto.</p>
+<h3 id="s7">Uscire</h3><p>Salva i progressi che vuoi conservare prima di chiudere il gioco con <kbd>⌘Q</kbd> o <kbd>Alt+F4</kbd>.</p>
+</section>
+<section id="s6"><h2>Opzioni</h2>
+<p>Al primo avvio il gioco usa la prima lingua disponibile fra quelle preferite nel sistema. Se non ne trova nessuna, usa l’inglese. Con <kbd>F4</kbd> puoi scegliere fra 13 lingue. La scelta resta memorizzata. Con <kbd>G</kbd> passi dalla grafica migliorata a quella classica e viceversa, anche per le illustrazioni di questa guida.</p>
+<h3 id="s16">Audio</h3><p>Premi <kbd>M</kbd> per attivare o disattivare gli effetti sonori.</p>
+<h3 id="s8">Tornare a un piano</h3><p>Completa un piano per sbloccare il successivo. Con <kbd>F7</kbd> puoi tornare ai piani precedenti per migliorare il tuo record. <kbd>F8</kbd> memorizza solo il numero del piano. Se <kbd>F9</kbd> ti riporta a un piano ancora bloccato, puoi allenarti senza entrare in classifica.</p>
+<h3 id="s11">Password</h3><p>Per modificare la password del profilo, digita la vecchia e poi la nuova. Le maiuscole e le minuscole sono distinte.</p>
+<h3 id="s9">Classifica</h3><p>Con <kbd>F11</kbd> vedi i primi dieci giocatori. Precede chi ha completato più piani. In caso di parità, si sommano i migliori risultati di ogni piano e vince chi ha fatto meno passi.</p>
+</section>
+<section id="using-help"><h2>Consultare la guida</h2>
+<p>Con <kbd>F6</kbd> apri questa guida. Scegli un argomento dall’indice per leggerlo. Con <kbd>F1</kbd> puoi vedere i comandi senza uscire dal gioco. Se sei nell’editor vedrai i comandi per modificare il piano.</p>
+<p id="s18">Usa la rotellina o la barra di scorrimento. Scegli un collegamento nell’indice per andare direttamente all’argomento che ti interessa.</p>
+</section>
+<section id="archive"><h2>Immagini dell’edizione tedesca del 1992</h2>
+<div class="gallery">
+<figure><img alt="" src="images/livret-01.svg"><figcaption>La dimostrazione di Banania per Windows.</figcaption></figure>
+<figure><img alt="" src="images/livret-02.svg"><figcaption>Il menu della partita nell’edizione tedesca.</figcaption></figure>
+<figure><img alt="" src="images/livret-03.svg"><figcaption>Il menu delle opzioni nell’edizione tedesca.</figcaption></figure>
+<figure><img alt="" src="images/livret-04.svg"><figcaption>Il menu della guida nell’edizione tedesca.</figcaption></figure>
+</div></section>
+<footer><a href="#s1">↑ Indice</a>Banana · Alejandro San Martin Lamas<br>Banania · Rüdiger Appel &amp; Markuß Golschinski · Data Becker, 1992</footer>
+</main></body></html>

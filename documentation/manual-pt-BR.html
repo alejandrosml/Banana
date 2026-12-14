@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana · Guia do jogo</title><style>
+:root{--ink:#172a2c;--green:#145b55;--line:#c5d5ce;--tint:#eef4f0;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:2.6rem 3.4rem 4rem;background:#fffefa;overflow-wrap:anywhere}
+header{border-top:5px solid var(--green);padding-top:1rem}header b{color:var(--green)}
+h1,h2,h3{line-height:1.24;text-wrap:balance}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0}h2{font-size:1.8rem;margin:0 0 .7em}
+h3{font-size:1.2rem;margin:1.25em 0 .4em}p{margin:.65em 0}a{color:var(--green);text-underline-offset:.18em}
+section,footer{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.5rem}
+nav{background:var(--tint);padding:1.1rem 1.3rem;border-left:4px solid var(--green);margin:1.3rem 0}
+nav ul,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1em}
+nav ul{margin:0;padding:0;list-style:none}nav a{display:block;padding:.12em 0}
+kbd{font: .88em ui-monospace,Menlo,Consolas,monospace;padding:.1em .3em;border:1px solid #bec9c5;border-radius:.2em;background:#fafbf8;white-space:nowrap;line-height:2}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:.36em .55em;border-bottom:1px solid var(--line)}
+th{width:36%;background:var(--tint);font-weight:400}.piece{display:grid;grid-template-columns:2rem 1fr;gap:.45rem}
+.piece img{margin-top:.15rem}figure{margin:.7rem 0}figure img{max-width:100%;height:auto;border:1px solid var(--line)}
+figcaption,footer{font-size:.91em;color:#43575b}footer a{float:right}a:focus-visible{outline:3px solid #a34a10}
+@media(max-width:600px){main{padding:1rem 1.1rem 2rem}nav ul,.gallery{grid-template-columns:1fr}h2{font-size:1.5rem}th,td{padding:.35rem}}
+@media print{body,main{background:white}main{max-width:none;padding:0;font:10.5pt/1.44 Georgia,serif}h1{font-size:26pt}h2{font-size:17pt}a{color:inherit}h2,h3{break-after:avoid}figure,tr,.piece{break-inside:avoid}figure img{max-height:68mm}}
+</style></head>
+<body><main><header><b>Banana</b><h1>Guia do jogo</h1><p>Um macaco fugiu e se escondeu no 51º andar de um depósito. Nos 50 andares por onde passou, deixou cascas de banana espalhadas pelo chão. Ajude Berti a recolher todas sem ser pego pelos monstros.</p></header>
+<section id="s3"><h2>Primeiros passos</h2>
+<p>Pressione <kbd>Enter</kbd> na tela de abertura. Use as setas para mover Berti na horizontal ou na vertical. O contador da esquerda mostra o número de passos e o da direita indica o andar. Para recomeçar o andar, pressione <kbd>R</kbd> ou clique no rosto de Berti.</p>
+</section>
+<nav id="s1" aria-labelledby="index"><h2 id="index">Índice</h2><ul>
+<li><a href="#s3">Primeiros passos</a></li>
+<li><a href="#s17">Regras e peças</a></li>
+<li><a href="#s2">Teclado</a></li>
+<li><a href="#input">Mouse e controle</a></li>
+<li><a href="#solve">Ver uma solução</a></li>
+<li><a href="#watch">Repetições</a></li>
+<li><a href="#edit">Editor de andares</a></li>
+<li><a href="#s4">Menus e comandos</a></li>
+<li><a href="#s5">Jogo</a></li>
+<li><a href="#s6">Opções</a></li>
+<li><a href="#using-help">Como consultar o guia</a></li>
+<li><a href="#archive">Imagens da edição alemã de 1992</a></li>
+</ul></nav>
+<section id="s17"><h2>Regras e peças</h2>
+<p class="piece"><img alt="" src="images/aide-01.svg" width="28" height="28"><span><strong>Berti</strong> · Avançar uma casa conta como um passo, mesmo se você empurrar várias caixas de uma vez. Esperar não custa passos, mas os monstros continuam se movendo.</span></p>
+<p class="piece"><img alt="" src="images/aide-02.svg" width="28" height="28"><span><strong>Casca de banana</strong> · Passe por cima da casca para recolhê-la. Ninguém pode empurrá-la e os monstros não conseguem passar por ela. Deixe uma na entrada de um corredor para bloquear a passagem.</span></p>
+<p class="piece"><img alt="" src="images/aide-03.svg" width="28" height="28"><span><strong>Parede</strong> · Os blocos cinza são fixos. Vire uma esquina para sair do campo de visão de um monstro que está perseguindo você.</span></p>
+<p class="piece"><img alt="" src="images/aide-04.svg" width="28" height="28"><span><strong>Caixa leve</strong> · Você pode empurrar uma fila inteira de caixas azul-claras. Antes de bloquear uma passagem, pense em como voltar.</span></p>
+<p class="piece"><img alt="" src="images/aide-05.svg" width="28" height="28"><span><strong>Caixa pesada</strong> · Uma caixa azul-escura só se move se a casa logo atrás dela estiver livre. É possível empurrá-la com uma fila de caixas leves.</span></p>
+<p class="piece"><img alt="" src="images/aide-06.svg" width="28" height="28"><span><strong>Porta</strong> · Os blocos numerados são portas. Enquanto estão fechadas, também impedem a passagem dos monstros.</span></p>
+<p class="piece"><img alt="" src="images/aide-07.svg" width="28" height="28"><span><strong>Chave</strong> · Quando Berti pega uma chave, a porta de mesmo número se abre. Antes de pegar a chave, confira o que há do outro lado.</span></p>
+<p class="piece"><img alt="" src="images/aide-08.svg" width="28" height="28"><span><strong>Monstro verde</strong> · Persegue Berti assim que o vê, mas não consegue empurrar caixas. Se pegar Berti, você terá que recomeçar o andar.</span></p>
+<p class="piece"><img alt="" src="images/aide-09.svg" width="28" height="28"><span><strong>Monstro roxo</strong> · Também consegue empurrar caixas. Mesmo depois de pegar a última casca, evite os monstros até que o jogo confirme a vitória.</span></p>
+</section>
+<section id="s2"><h2>Teclado</h2>
+<table aria-label="Teclado">
+<tr><th scope="row"><kbd>← ↑ ↓ →</kbd> / <kbd>Space</kbd></th><td>Andar nas quatro direções ou parar o movimento contínuo.</td></tr>
+<tr><th scope="row"><kbd>F2</kbd> / <kbd>⌘N</kbd> / <kbd>Ctrl+N</kbd></th><td>Começar um novo jogo.</td></tr>
+<tr><th scope="row"><kbd>F3</kbd> / <kbd>P</kbd></th><td>Pausar ou retomar o jogo.</td></tr>
+<tr><th scope="row"><kbd>F4</kbd></th><td>Abrir as opções e escolher o idioma.</td></tr>
+<tr><th scope="row"><kbd>F5</kbd> / <kbd>Tab</kbd></th><td>Alternar entre o movimento passo a passo e o contínuo.</td></tr>
+<tr><th scope="row"><kbd>F7</kbd> / <kbd>PgUp</kbd> / <kbd>PgDn</kbd></th><td>Escolher um andar ou ir para o anterior ou o próximo.</td></tr>
+<tr><th scope="row"><kbd>F8</kbd> / <kbd>F9</kbd></th><td>Marcar um andar ou voltar ao andar marcado.</td></tr>
+<tr><th scope="row"><kbd>F10</kbd> / <kbd>F11</kbd> / <kbd>F12</kbd></th><td>Abrir os menus, consultar a classificação ou ver os créditos.</td></tr>
+<tr><th scope="row"><kbd>F1</kbd> / <kbd>F6</kbd></th><td>Consultar os controles ou abrir o guia ilustrado.</td></tr>
+<tr><th scope="row"><kbd>M</kbd> / <kbd>G</kbd></th><td>Ligar ou desligar o som com M e mudar os gráficos com G.</td></tr>
+<tr><th scope="row"><kbd>R</kbd></th><td>Recomeçar o andar.</td></tr>
+<tr><th scope="row"><kbd>S</kbd></th><td>Procurar uma solução a partir da posição atual.</td></tr>
+<tr><th scope="row"><kbd>V</kbd></th><td>Rever a tentativa.</td></tr>
+<tr><th scope="row"><kbd>E</kbd></th><td>Abrir o editor de andares.</td></tr>
+<tr><th scope="row"><kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd></th><td>Abrir um perfil salvo.</td></tr>
+<tr><th scope="row"><kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd></th><td>Salvar o progresso.</td></tr>
+<tr><th scope="row"><kbd>Alt+Enter</kbd></th><td>Alternar entre janela e tela cheia no Windows.</td></tr>
+<tr><th scope="row"><kbd>⌘Q</kbd> / <kbd>Ctrl+Q</kbd> / <kbd>Alt+F4</kbd></th><td>Sair do jogo.</td></tr>
+</table></section>
+<section id="input"><h2>Mouse e controle</h2>
+<h3 id="s10">Escolher como se mover</h3><p>Clique à esquerda, à direita, acima ou abaixo de Berti. No modo passo a passo, ele anda uma casa a cada clique. No modo contínuo, ele só para diante de um obstáculo ou quando você clica nele. No teclado, solte a seta no primeiro modo e pressione a barra de espaço no segundo.</p>
+<p>O modo fácil com mouse começa desativado. Ative-o nas opções com <kbd>F4</kbd> e clique em uma casa. Berti procura o caminho e busca as chaves de que precisa. Só empurra uma caixa se puder colocá-la de volta ou se souber como terminar o andar depois de empurrá-la. Os cantos amarelos do destino ficam brancos quando ele espera ou desvia de um monstro. Se não conseguir passar, o jogo avisa. Clique em Berti ou pressione uma seta para voltar a controlá-lo.</p>
+<p>Você pode conectar um controle a qualquer momento. Use o direcional ou o analógico esquerdo para se mover. <kbd>A</kbd> confirma, <kbd>B</kbd> e <kbd>X</kbd> param Berti, <kbd>B</kbd> fecha o menu e <kbd>Y</kbd> reinicia o andar. <kbd>Start</kbd> pausa o jogo, <kbd>Select</kbd> mostra os comandos e <kbd>LB</kbd> e <kbd>RB</kbd> mudam de andar.</p>
+</section>
+<section id="solve"><h2>Ver uma solução</h2>
+<p>Durante o jogo, pressione <kbd>S</kbd> para buscar um caminho a partir da posição atual. A demonstração é feita em uma cópia da partida. A busca dá preferência aos caminhos com menos passos e, em caso de empate, aos que exigem menos turnos.</p>
+<p>O jogo avisa quando consegue provar que não há caminho com menos passos. Mesmo que a busca não encontre um caminho, o andar ainda pode ter solução. Pressione <kbd>S</kbd>, <kbd>Esc</kbd> ou a barra de espaço para retomar o jogo no mesmo instante. Seus recordes e seu progresso ficam intactos.</p>
+</section>
+<section id="watch"><h2>Repetições</h2>
+<p>Se você pressionar <kbd>V</kbd> durante o jogo, a tentativa atual termina. Ao sair da repetição, você volta ao início do andar.</p>
+<p>Com <kbd>V</kbd>, reveja a tentativa atual ou a última que terminou ou abandonou. Os monstros repetem os mesmos movimentos. Pressione <kbd>V</kbd> para rever desde o início ou <kbd>Esc</kbd> ou a barra de espaço para parar. Os arquivos de texto ficam na pasta <kbd>rejeux</kbd> das preferências. Arraste um deles para a janela para assistir sem afetar a classificação.</p>
+</section>
+<section id="edit"><h2>Editor de andares</h2>
+<p>Pressione <kbd>E</kbd> e escolha uma peça na paleta. Clique para colocá-la, arraste para preencher várias casas e use o botão direito para apagar. Para testar o andar, você precisa de um único Berti e de pelo menos uma casca.</p>
+<p>As setas movem o cursor. <kbd>PgUp</kbd>, <kbd>PgDn</kbd> e <kbd>Tab</kbd> trocam a peça. Use <kbd>Enter</kbd> ou a barra de espaço para colocá-la e <kbd>Del</kbd> ou <kbd>Backspace</kbd> para apagá-la. <kbd>Z</kbd> desfaz a última ação e <kbd>N</kbd> cria um novo andar.</p>
+<p>Com <kbd>T</kbd>, teste o andar sem entrar na classificação. Durante o teste, <kbd>R</kbd> reinicia e <kbd>E</kbd> volta ao editor. No editor, <kbd>V</kbd> verifica se dá para recolher todas as cascas sem simular a perseguição dos monstros. A verificação pode terminar sem uma resposta definitiva.</p>
+<p>Com a paleta aberta, <kbd>S</kbd> salva uma cópia na pasta <kbd>etages</kbd> e <kbd>O</kbd> abre essa pasta. Arraste um arquivo de andar para a janela para editá-lo. Saia do editor com <kbd>E</kbd> ou <kbd>Esc</kbd>. A última edição fica guardada.</p>
+<p>No controle, <kbd>LB</kbd> e <kbd>RB</kbd> trocam a peça, <kbd>A</kbd> coloca, <kbd>X</kbd> apaga, <kbd>Y</kbd> inicia o teste, <kbd>Start</kbd> verifica o andar e <kbd>B</kbd> sai. Durante um teste, <kbd>Select</kbd> volta ao editor.</p>
+</section>
+<section id="s4"><h2>Menus e comandos</h2>
+<p>Use <kbd>F10</kbd> e as setas para navegar pelos menus. Confirme com <kbd>Enter</kbd> ou cancele com <kbd>Esc</kbd>. Em uma caixa de diálogo, <kbd>Tab</kbd> passa para o próximo campo.</p>
+</section>
+<section id="s5"><h2>Jogo</h2>
+<h3 id="s12">Novo jogo</h3><p>Com <kbd>F2</kbd>, você volta ao primeiro andar. Antes de começar outro jogo, salve seu progresso.</p>
+<h3 id="s13">Pausa</h3><p>Pressione <kbd>F3</kbd> para parar Berti e os monstros ao mesmo tempo. Aproveite para planejar o caminho.</p>
+<h3 id="s15">Salvar o jogo</h3><p>Depois de concluir um andar, salve seu progresso com um nome de jogador. A senha é opcional. Use <kbd>⌘S</kbd> no Mac ou <kbd>Ctrl+S</kbd> no Windows.</p>
+<p>O nome e a senha aceitam até 24 caracteres cada um na codificação Windows-1252. O nome é obrigatório e não pode ter o sinal = nem espaços no início ou no fim.</p>
+<h3 id="s14">Abrir o jogo</h3><p>Pressione <kbd>⌘O</kbd> ou <kbd>Ctrl+O</kbd> para escolher seu perfil, digitar a senha, se houver, e voltar ao último andar alcançado.</p>
+<h3 id="s7">Sair</h3><p>Salve o progresso que quiser manter antes de fechar o jogo com <kbd>⌘Q</kbd> ou <kbd>Alt+F4</kbd>.</p>
+</section>
+<section id="s6"><h2>Opções</h2>
+<p>Ao abrir o jogo pela primeira vez, ele usa o primeiro idioma compatível da lista de preferências do sistema. Se não encontrar nenhum, usa o inglês. Com <kbd>F4</kbd>, você pode escolher entre 13 idiomas. O jogo guarda essa escolha. Com <kbd>G</kbd>, alterne entre os gráficos aprimorados e os clássicos. Isso também muda as ilustrações deste guia.</p>
+<h3 id="s16">Som</h3><p>Pressione <kbd>M</kbd> para ligar ou desligar os efeitos sonoros.</p>
+<h3 id="s8">Voltar a um andar</h3><p>Conclua um andar para liberar o próximo. Com <kbd>F7</kbd>, volte aos anteriores para tentar bater seu recorde. <kbd>F8</kbd> guarda apenas o número do andar. Se <kbd>F9</kbd> levar você a um andar ainda bloqueado, a tentativa será um treino e não contará para a classificação.</p>
+<h3 id="s11">Senha</h3><p>Para trocar a senha do perfil, digite a antiga e depois a nova. Letras maiúsculas e minúsculas são diferentes.</p>
+<h3 id="s9">Classificação</h3><p>Pressione <kbd>F11</kbd> para ver os dez melhores jogadores. Quem concluiu mais andares fica na frente. Em caso de empate, somam-se os melhores resultados de cada andar e vence quem deu menos passos.</p>
+</section>
+<section id="using-help"><h2>Como consultar o guia</h2>
+<p>Pressione <kbd>F6</kbd> para abrir este guia e escolha um assunto no índice. Para consultar os controles sem sair do jogo, pressione <kbd>F1</kbd>. No editor, a mesma tecla mostra os comandos de edição.</p>
+<p id="s18">Use a roda do mouse ou a barra de rolagem para ler o restante da página. Clique em um link no índice para ir direto ao assunto desejado.</p>
+</section>
+<section id="archive"><h2>Imagens da edição alemã de 1992</h2>
+<div class="gallery">
+<figure><img alt="" src="images/livret-01.svg"><figcaption>Tela de demonstração de Banania para Windows.</figcaption></figure>
+<figure><img alt="" src="images/livret-02.svg"><figcaption>Menu do jogo na edição alemã.</figcaption></figure>
+<figure><img alt="" src="images/livret-03.svg"><figcaption>Menu de opções na edição alemã.</figcaption></figure>
+<figure><img alt="" src="images/livret-04.svg"><figcaption>Menu de ajuda na edição alemã.</figcaption></figure>
+</div></section>
+<footer><a href="#s1">↑ Índice</a>Banana · Alejandro San Martin Lamas<br>Banania · Rüdiger Appel &amp; Markuß Golschinski · Data Becker, 1992</footer>
+</main></body></html>

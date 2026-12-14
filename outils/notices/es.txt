@@ -1,0 +1,83 @@
+title Guía de juego
+intro Un mono se ha escondido en la planta 51 de un almacén. En las 50 plantas que ha recorrido ha dejado pieles de plátano. Ayuda a Berti a recogerlas todas sin que lo atrapen.
+s3 Primeros pasos
+start Pulsa `Enter` en la pantalla de título. Las flechas mueven a Berti en horizontal o vertical. El contador de la izquierda marca los pasos y el de la derecha, la planta. Para repetirla, pulsa `R` o haz clic en la cara de Berti.
+help Abre esta guía con `F6`. El índice te lleva a cada tema. Con `F1` puedes consultar los controles sin salir del juego. En el editor verás los controles de edición.
+s1 Índice
+s17 Reglas y piezas
+piece1 Berti|Cada movimiento de una casilla cuenta como un paso, incluso al empujar varias cajas. Esperar no suma pasos, pero los monstruos siguen moviéndose.
+piece2 Piel de plátano|Pisa una piel para recogerla. Nadie puede empujarla y los monstruos no pueden atravesarla. Deja una en la entrada de un pasillo para protegerlo.
+piece3 Muro|Los bloques grises son fijos. Dobla una esquina para que un monstruo que te persigue te pierda de vista.
+piece4 Caja ligera|Puedes empujar una fila de cajas de color azul claro. Piensa por dónde vas a volver antes de cerrar un paso.
+piece5 Caja pesada|Para mover una caja azul oscuro, la casilla de detrás debe estar libre. Puedes empujarla a través de una fila de cajas ligeras.
+piece6 Puerta|Los bloques numerados son puertas. Mientras estén cerradas también sirven para contener a los monstruos.
+piece7 Llave|Al recoger una llave se abre la puerta del mismo número. Comprueba qué hay al otro lado antes de hacerlo.
+piece8 Monstruo verde|Te persigue cuando te ve, pero no puede empujar cajas. Si te atrapa, tendrás que volver a empezar la planta.
+piece9 Monstruo morado|También puede empujar cajas. Incluso después de recoger la última piel, debes evitar que te atrapen hasta que el juego confirme la victoria.
+s2 Teclado
+move Moverse en las cuatro direcciones o detener la marcha continua.
+new Empezar una partida nueva.
+pause Pausar o reanudar la partida.
+opts Abrir las opciones y elegir el idioma.
+mode Alternar entre movimiento paso a paso y continuo.
+floors Elegir una planta o pasar a la anterior o siguiente.
+mark Marcar una planta o volver a la marcada.
+menus Abrir los menús, ver la clasificación o consultar los créditos.
+docs Ver los controles o abrir la guía ilustrada.
+media Activar o desactivar el sonido y cambiar los gráficos, respectivamente.
+retry Reiniciar la planta.
+solution Buscar una solución desde la posición actual.
+replay Reproducir el intento.
+editor Abrir el editor de plantas.
+load Abrir un perfil guardado.
+save Guardar los avances del jugador.
+full Alternar entre ventana y pantalla completa en Windows.
+quit Salir del juego.
+input Ratón y mando
+s10 Elegir cómo moverse
+mouse Haz clic a un lado de Berti, encima o debajo. En el modo paso a paso, cada clic lo mueve una casilla. En el modo continuo avanza hasta chocar con un obstáculo o hasta que hagas clic en él. Con el teclado, suelta la flecha en el primer modo o pulsa `Space` en el segundo.
+easy El modo fácil con ratón está desactivado al principio. Actívalo con `F4` y haz clic en una casilla. Berti busca un camino, recoge llaves y solo empuja cajas si puede deshacer la maniobra o conoce una solución después de empujar. Las esquinas amarillas del destino se vuelven blancas mientras espera o esquiva a un monstruo. Si no encuentra paso, te avisa. Haz clic en Berti o pulsa una flecha para retomar el control.
+pad Conecta un mando en cualquier momento. Usa la cruceta o la palanca izquierda para moverte. `A` confirma, `B` y `X` detienen a Berti, `B` cierra el menú e `Y` reinicia la planta. `Start` pausa la partida, `Select` muestra los controles y `LB` y `RB` cambian de planta.
+s4 Menús y comandos
+menu Usa `F10` y las flechas para recorrer los menús. Confirma con `Enter` y cancela con `Esc`. En un cuadro de diálogo, `Tab` cambia de campo.
+s5 Partida
+s12 Nueva partida
+begin Con `F2` vuelves a la primera planta. Guarda tus avances antes de empezar otra partida.
+s13 Pausa
+stop Pulsa `F3` para detener a Berti y a los monstruos a la vez. Aprovecha para estudiar el recorrido.
+s15 Guardar
+profile Tras completar una planta, guarda tus avances con un nombre de jugador. La contraseña es opcional. En Mac usa `⌘S` y en Windows `Ctrl+S`.
+limits El nombre y la contraseña admiten hasta 24 caracteres cada uno en Windows-1252. El nombre no puede quedar en blanco ni contener el signo = o espacios al principio o al final.
+s14 Abrir
+restore Usa `⌘O` o `Ctrl+O` para elegir tu perfil, introducir la contraseña si la hay y volver a la última planta alcanzada.
+s7 Salir
+leave Guarda los avances que quieras conservar antes de cerrar el juego con `⌘Q` o `Alt+F4`.
+s6 Opciones
+settings Al principio se usa el primer idioma compatible de la lista del sistema o el inglés si no hay ninguno. Con `F4` puedes escoger entre 13 idiomas. El juego recuerda tu elección. La tecla `G` cambia entre gráficos mejorados y clásicos, incluidas las ilustraciones de esta guía.
+s16 Sonido
+sound Pulsa `M` para activar o silenciar los efectos de sonido.
+s8 Volver a una planta
+bookmark Completa una planta para desbloquear la siguiente. Puedes volver a las anteriores con `F7` para mejorar tu marca. `F8` guarda solo el número de planta. Si `F9` te lleva a una planta aún bloqueada, jugarás en modo de práctica, fuera de la clasificación.
+s11 Contraseña
+password Para cambiar la contraseña de tu perfil, escribe la antigua y luego la nueva. Se distinguen mayúsculas y minúsculas.
+s9 Clasificación
+scores `F11` muestra los diez mejores jugadores. Gana quien haya completado más plantas. En caso de empate, se suman los mejores resultados de cada planta y gana quien haya dado menos pasos.
+solve Ver una solución
+search Durante la partida, pulsa `S` para buscar un recorrido desde la posición actual. La demostración se ejecuta en una copia de la partida. Se da prioridad a los recorridos con menos pasos y después a los que requieren menos turnos.
+proof El juego indica cuándo ha demostrado que no existe un recorrido con menos pasos. Si la búsqueda no encuentra ninguno, la planta aún podría tener solución. Pulsa `S`, `Esc` o `Space` para volver al mismo instante de la partida. Los récords y el progreso quedan intactos.
+watch Repeticiones
+film Con `V` puedes ver tu intento actual o el último que terminaste o abandonaste, con los mismos movimientos de los monstruos. Pulsa `V` para verlo desde el principio o `Esc` o `Space` para detenerlo. Los archivos de texto se guardan en la carpeta `rejeux` de las preferencias. Arrastra uno a la ventana para verlo sin afectar a la clasificación.
+return Si pulsas `V` durante una partida, el intento actual termina. Al cerrar la repetición volverás al principio de la planta.
+edit Editor de plantas
+paint Pulsa `E` y elige una pieza en la paleta. Haz clic para colocarla, arrastra para pintar y usa el botón derecho para borrar. Para probar la planta necesitas un solo Berti y al menos una piel.
+keys Las flechas mueven el cursor. `PgUp`, `PgDn` y `Tab` cambian de pieza. `Enter` o `Space` colocan la pieza y `Del` o `Backspace` la borran. `Z` deshace la última acción y `N` crea una planta nueva.
+test Con `T` pruebas la planta fuera de la clasificación. Durante la prueba, `R` reinicia y `E` vuelve al editor. En el editor, `V` comprueba si se pueden recoger todas las pieles sin simular la persecución de los monstruos. La comprobación puede quedar sin concluir.
+files En la paleta, `S` guarda una copia en la carpeta `etages` y `O` abre esa carpeta. Arrastra un archivo de planta a la ventana para editarlo. Para salir del editor pulsa `E` o `Esc`. Se conserva el último diseño.
+editpad Con el mando, `LB` y `RB` cambian de pieza, `A` la coloca, `X` la borra, `Y` inicia la prueba, `Start` comprueba la planta y `B` sale. Durante una prueba, `Select` vuelve al editor.
+using-help Leer la guía
+scroll Desplázate con la rueda o con la barra de desplazamiento. Abre un enlace del índice para ir directamente a la sección que buscas.
+archive Imágenes de la edición alemana de 1992
+fig1 Pantalla de demostración de Banania para Windows.
+fig2 Menú de partida de la edición alemana.
+fig3 Menú de opciones de la edición alemana.
+fig4 Menú de ayuda de la edición alemana.

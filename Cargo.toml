@@ -1,0 +1,29 @@
+[package]
+name = "banana-fr"
+version = "1.6.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+license = "MIT"
+authors = ["Alejandro San Martin Lamas"]
+homepage = "https://github.com/alejandrosml"
+repository = "https://github.com/alejandrosml/Banana"
+
+[dependencies]
+sdl3 = "=0.23.0"
+lz4_flex = { version = "=0.14.2", default-features = false, features = ["std", "safe-decode"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies.banana-sdl-platform]
+path = "plateforme"
+
+# La plateforme, seul endroit du code où vit de l’unsafe, appartient à l’espace de
+# travail : `cargo clippy --workspace` la vérifie avec le jeu.
+[workspace]
+members = ["plateforme"]
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

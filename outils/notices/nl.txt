@@ -1,0 +1,83 @@
+title Spelhandleiding
+intro Een ontsnapte aap heeft zich op de 51e verdieping van een pakhuis verstopt. Op de 50 verdiepingen eronder heeft hij overal bananenschillen achtergelaten. Help Berti alle schillen op te ruimen zonder dat de monsters hem te pakken krijgen.
+s3 Aan de slag
+start Druk op het titelscherm op `Enter`. Met de pijltjestoetsen loopt Berti horizontaal of verticaal. Links zie je hoeveel stappen je hebt gezet en rechts op welke verdieping je bent. Druk op `R` of klik op het gezicht van Berti om de verdieping opnieuw te spelen.
+help Met `F6` open je deze handleiding. Klik op een onderwerp in de inhoudsopgave om er meteen naartoe te gaan. Met `F1` bekijk je de bediening tijdens het spelen. In de editor krijg je de toetsen voor het bewerken van een verdieping te zien.
+s1 Inhoud
+s17 Spelregels en speelstukken
+piece1 Berti|Een vakje verder lopen telt als één stap, ook als je meerdere kisten tegelijk duwt. Wachten kost geen stappen, maar de monsters blijven bewegen.
+piece2 Bananenschil|Loop over een schil om die op te rapen. Niemand kan een schil verschuiven en monsters kunnen er niet overheen. Laat er een voor de ingang van een gang liggen om de monsters tegen te houden.
+piece3 Muur|Grijze blokken zitten vast. Sla een hoek om, dan raakt een monster dat je achtervolgt je uit het oog.
+piece4 Lichte kist|Je kunt een hele rij lichtblauwe kisten voor je uit duwen. Bedenk hoe je terugkomt voordat je de doorgang afsluit.
+piece5 Zware kist|Een donkerblauwe kist kan alleen vooruit als het vakje erachter vrij is. Je kunt de kist ook met een rij lichte kisten vooruitduwen.
+piece6 Deur|De genummerde blokken zijn deuren. Zolang ze dicht zijn, houden ze ook monsters tegen.
+piece7 Sleutel|Raap een sleutel op om de deur met hetzelfde nummer te openen. Kijk eerst wat erachter zit.
+piece8 Groen monster|Zodra het je ziet, zet het de achtervolging in. Het kan geen kisten duwen. Word je gepakt, dan moet je de verdieping opnieuw spelen.
+piece9 Paars monster|Dit monster kan wel kisten duwen. Ook na de laatste schil moet je nog uit zijn buurt blijven tot het spel aangeeft dat je hebt gewonnen.
+s2 Toetsenbord
+move In vier richtingen bewegen of stoppen met doorlopen.
+new Een nieuw spel beginnen.
+pause Het spel pauzeren of hervatten.
+opts De opties openen en de taal kiezen.
+mode Wisselen tussen stap voor stap lopen en doorlopen.
+floors Een verdieping kiezen of naar de vorige of volgende gaan.
+mark Een verdieping markeren of teruggaan naar de gemarkeerde verdieping.
+menus De menu’s openen, de ranglijst bekijken of de makers van het spel zien.
+docs De bediening bekijken of de geïllustreerde handleiding openen.
+media Met M het geluid en met G de grafische weergave wijzigen.
+retry De verdieping opnieuw spelen.
+solution Vanaf de huidige positie een oplossing zoeken.
+replay De poging terugkijken.
+editor De verdiepingseditor openen.
+load Een opgeslagen profiel openen.
+save Je voortgang opslaan.
+full In Windows wisselen tussen een venster en het volledige scherm.
+quit Het spel afsluiten.
+input Muis en controller
+s10 Lopen en stoppen
+mouse Klik links, rechts, boven of onder Berti. In de stapmodus loopt hij één vakje per klik. Als hij doorloopt, stopt hij pas bij een obstakel of als je op hem klikt. Met het toetsenbord laat je in de stapmodus de pijltjestoets los. Bij doorlopen druk je op de spatiebalk om te stoppen.
+easy De makkelijke modus met muis staat aanvankelijk uit. Schakel die in via `F4` en klik op een vakje. Berti zoekt de weg en haalt zo nodig sleutels op. Hij duwt een kist alleen als hij hem kan terugzetten of als hij na de duw nog een oplossing kent. De gele hoekjes van het gekozen vakje worden wit als Berti wacht of uitwijkt voor een monster. Lukt het niet om erlangs te komen, dan krijg je een melding. Klik op Berti of druk op een pijltjestoets om het over te nemen.
+pad Je kunt op elk moment een controller aansluiten. Beweeg met de richtingstoetsen of de linker stick. Bevestig met `A`, stop Berti met `B` of `X`, sluit een menu met `B` en begin opnieuw met `Y`. Met `Start` pauzeer je het spel, met `Select` zie je de bediening en met `LB` en `RB` ga je naar een andere verdieping.
+s4 Menu’s en opdrachten
+menu Open de menu’s met `F10` en gebruik de pijltjestoetsen om een opdracht te kiezen. Bevestig met `Enter` of annuleer met `Esc`. Met `Tab` ga je in een dialoogvenster naar het volgende veld.
+s5 Spel
+s12 Nieuw spel
+begin Met `F2` begin je weer op de eerste verdieping. Sla eerst je huidige voortgang op.
+s13 Pauze
+stop Met `F3` zet je Berti en de monsters tegelijk stil. Zo kun je rustig de route uitstippelen.
+s15 Opslaan
+profile Zodra je een verdieping hebt voltooid, kun je je voortgang onder een spelersnaam opslaan. Een wachtwoord is optioneel. Gebruik `⌘S` op de Mac of `Ctrl+S` in Windows.
+limits De naam en het wachtwoord mogen elk maximaal 24 tekens uit Windows-1252 bevatten. Een naam is verplicht en mag geen = of spaties aan het begin of einde bevatten.
+s14 Openen
+restore Kies je profiel met `⌘O` of `Ctrl+O` en voer zo nodig je wachtwoord in. Je keert terug naar de laatst bereikte verdieping.
+s7 Afsluiten
+leave Sla je voortgang op voordat je het spel met `⌘Q` of `Alt+F4` afsluit.
+s6 Opties
+settings Bij de eerste start kiest het spel de eerste beschikbare taal uit de voorkeurslijst van je systeem. Is geen van die talen beschikbaar, dan start het spel in het Engels. Met `F4` kies je uit 13 talen. Het spel onthoudt je keuze. Met `G` wissel je tussen de verbeterde en de klassieke weergave. Dit geldt ook voor de afbeeldingen in deze handleiding.
+s16 Geluid
+sound Druk op `M` om de geluidseffecten aan of uit te zetten.
+s8 Een verdieping opnieuw spelen
+bookmark Speel een verdieping uit om de volgende vrij te spelen. Met `F7` kun je terug om je record te verbeteren. `F8` bewaart alleen het nummer van de verdieping. Brengt `F9` je naar een verdieping die je nog niet hebt vrijgespeeld, dan telt die oefenpoging niet mee voor de ranglijst.
+s11 Wachtwoord
+password Voer eerst je oude wachtwoord en dan het nieuwe in. Hoofdletters en kleine letters zijn verschillend.
+s9 Ranglijst
+scores Met `F11` zie je de tien beste spelers. Hoe meer verdiepingen je hebt voltooid, hoe hoger je staat. Bij een gelijke stand telt de som van je beste resultaten per verdieping. Wie de minste stappen heeft gezet, staat bovenaan.
+solve Een oplossing bekijken
+search Druk tijdens het spelen op `S` om vanaf je huidige positie een route te zoeken. De demonstratie speelt zich af in een kopie van je spel. De voorkeur gaat uit naar zo min mogelijk stappen en daarna naar zo min mogelijk beurten.
+proof Het spel meldt wanneer bewezen is dat het met minder stappen niet lukt. Ook als de zoekactie niets oplevert, kan er nog een oplossing zijn. Met `S`, `Esc` of de spatiebalk ga je precies verder waar je was. Je records en voortgang veranderen niet.
+watch Een poging terugkijken
+film Druk op `V` om je huidige poging of de laatste voltooide of afgebroken poging terug te zien. Ook de monsters maken dezelfde bewegingen. Met `V` begin je weer vooraan en met `Esc` of de spatiebalk stop je het afspelen. De tekstbestanden staan in de map `rejeux` bij de spelinstellingen. Sleep een bestand naar het spelvenster om het te bekijken. Dit heeft geen invloed op de ranglijst.
+return Druk je tijdens het spelen op `V`, dan eindigt je huidige poging. Na het terugkijken begin je weer aan het begin van de verdieping.
+edit Verdiepingseditor
+paint Druk op `E` en kies een speelstuk uit het palet. Klik om het te plaatsen, sleep om meerdere vakjes te vullen en klik met rechts om te wissen. Om een verdieping te testen heb je precies één Berti en minstens één schil nodig.
+keys Verplaats de cursor met de pijltjestoetsen. Kies een ander speelstuk met `PgUp`, `PgDn` of `Tab`. Plaats het met `Enter` of de spatiebalk en wis het met `Del` of `Backspace`. Met `Z` maak je de laatste bewerking ongedaan en met `N` begin je aan een nieuwe verdieping.
+test Met `T` probeer je de verdieping uit zonder dat de poging meetelt voor de ranglijst. Tijdens de test begin je met `R` opnieuw en ga je met `E` terug naar de editor. In de editor controleert `V` of je alle schillen kunt verzamelen zonder de achtervolging door monsters na te bootsen. Soms geeft de controle geen uitsluitsel.
+files Als het palet zichtbaar is, sla je met `S` een kopie op in de map `etages`. Open de map met `O`. Sleep een verdiepingsbestand naar het venster om het te bewerken. Met `E` of `Esc` verlaat je de editor. Je laatste ontwerp blijft bewaard.
+editpad Met `LB` en `RB` kies je een speelstuk op de controller, met `A` plaats je het en met `X` wis je het. Met `Y` speel je een test, met `Start` controleer je de verdieping en met `B` verlaat je de editor. Tijdens een test brengt `Select` je terug naar de editor.
+using-help De handleiding lezen
+scroll Gebruik het muiswiel of de schuifbalk om verder te lezen. Via de inhoudsopgave ga je direct naar het onderwerp dat je zoekt.
+archive Beelden uit de Duitse uitgave van 1992
+fig1 De demonstratie van Banania voor Windows.
+fig2 Het spelmenu in de Duitse uitgave.
+fig3 Het optiemenu in de Duitse uitgave.
+fig4 Het helpmenu in de Duitse uitgave.

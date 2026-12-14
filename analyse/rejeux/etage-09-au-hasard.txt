@@ -1,0 +1,14 @@
+BANANA-REJEU 1
+version 1.5.8
+etage 9
+graine 5eed1234
+clignement 0
+gestes
+D . U . R D U =2ffba4d6:0 L R . U R3 D U . R . R U L2 R U D . U . D2 R D
+. =39bc87a6:0 . D2 U . L . R D . U L D R U2 D .2 U L D3 L . D R L D L D
+R . R U L U =3ee2bb28:0 D L D3 . R L U R3 U . L D L2 U . R D L . U R .3
+D . D R2 L R . D .2 L U D . R L2 D L U3 .3 U D R2 L . L3 . R D L . U . L
+R D R . R U R U . R . U L R .2 L U2 . R2 .2 D U .2 L2 D2 . L D U2 . D .
+U3 L D2 R D2 U L D U R . D U R U L D . U2 R . L2 D U2 L U3 .2 L U D L U2
+R D2 . U2 R U .2 L
+fin pris 111 c6fcb51a
