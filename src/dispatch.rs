@@ -175,6 +175,21 @@ impl Session {
                 self.$method($($arg),*)
             }};
         }
+        // Résoudre les raccourcis avant le match pour conserver la compatibilité Rust 1.89.
+        if let Event::KeyDown { keycode: Some(k), keymod, repeat: false, .. } = event {
+            let alt = keymod.intersects(Mod::LALTMOD | Mod::RALTMOD);
+            let command = keymod.intersects(Mod::LGUIMOD | Mod::RGUIMOD | Mod::LCTRLMOD | Mod::RCTRLMOD);
+            if (alt && k == Keycode::F4) || (command && k == Keycode::Q) {
+                route!(request(Next::Quit, sounds));
+                return EventResult::Handled;
+            }
+            if alt && self.ui.dialog.is_none()
+                && let Some(group) = crate::interface::menu_for_key(self.language(), k)
+            {
+                route!(open_menu(group));
+                return EventResult::Handled;
+            }
+        }
         match event {
             Event::Window {
                 win_event: WindowEvent::Minimized,
@@ -206,33 +221,6 @@ impl Session {
                 if type_ == sdl3::sys::events::SDL_EVENT_LOCALE_CHANGED.0 =>
             {
                 route!(refresh_language());
-            }
-            Event::KeyDown {
-                keycode: Some(Keycode::Q),
-                keymod,
-                repeat: false,
-                ..
-            } if keymod.intersects(Mod::LGUIMOD | Mod::RGUIMOD | Mod::LCTRLMOD | Mod::RCTRLMOD) => {
-                route!(request(Next::Quit, sounds));
-            }
-            Event::KeyDown {
-                keycode: Some(k),
-                keymod,
-                repeat: false,
-                ..
-            } if keymod.intersects(Mod::LALTMOD | Mod::RALTMOD) && k == Keycode::F4 => {
-                route!(request(Next::Quit, sounds));
-            }
-            Event::KeyDown {
-                keycode: Some(k),
-                keymod,
-                repeat: false,
-                ..
-            } if self.ui.dialog.is_none()
-                && keymod.intersects(Mod::LALTMOD | Mod::RALTMOD)
-                && let Some(group) = crate::interface::menu_for_key(self.language(), k) =>
-            {
-                route!(open_menu(group));
             }
             Event::KeyDown {
                 keycode: Some(k),
