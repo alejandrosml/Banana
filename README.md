@@ -1,8 +1,14 @@
 # Banana
 
-**Version en développement 1.6.0 (compilation 27)** · [Alejandro San Martin Lamas](https://github.com/alejandrosml)
+**Version 1.6.0 (compilation 27)** · [Alejandro San Martin Lamas](https://github.com/alejandrosml)
 
 Banana est un portage en Rust de *Banania*, le jeu de réflexion de 1992 créé par Rüdiger Appel et illustré par Markuß Golschinski. Guidez Berti dans les 50 étages de l’entrepôt. Ramassez toutes les peaux de banane, poussez les caisses et ouvrez les portes avec les clés correspondantes. Gardez une issue pour échapper aux monstres.
+
+## Télécharger
+
+[Site en 13 langues](https://alejandrosml.github.io/Banana/) · [Mac Apple Silicon et Intel](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.0-macOS-universal.zip) · [Windows x64](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.0-Windows-x64.zip) · [Windows ARM64](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.0-Windows-arm64.zip) · [Empreintes SHA-256](https://alejandrosml.github.io/Banana/telechargements/SHA256.txt)
+
+Sur Mac, décompressez l’archive et ouvrez **Banana.app**. Sous Windows, extrayez le dossier entier et ouvrez **Banana.exe** en laissant les autres fichiers à côté.
 
 ## Jouer
 

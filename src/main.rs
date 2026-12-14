@@ -652,7 +652,11 @@ mod tests {
     pub(super) fn dossier_analyse() -> PathBuf {
         std::env::var_os("BANANA_ANALYSE")
             .map(PathBuf::from)
-            .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("analyse"))
+            .unwrap_or_else(|| {
+                // Le dossier de compilation du Mac ne doit pas figurer dans le binaire du kit.
+                let root = std::env::var_os("CARGO_MANIFEST_DIR").unwrap_or_default();
+                PathBuf::from(root).join("analyse")
+            })
     }
 
     pub(super) fn dossier_test(name: &str) -> PathBuf {
