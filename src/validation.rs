@@ -305,6 +305,26 @@ fn verifier_pilotage(c: &WindowCanvas, video: &VideoSubsystem, language: Langue,
     }
     Ok(())
 }
+
+struct CheckDir(std::path::PathBuf);
+impl Drop for CheckDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+fn check_dir() -> Result<CheckDir, Error> {
+    let test_dir = std::env::temp_dir().join(format!(
+        "banana-sdl-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos()
+    ));
+    std::fs::create_dir(&test_dir)?;
+    Ok(CheckDir(test_dir))
+}
+
 pub fn interface(
     c: &mut WindowCanvas,
     art: &mut Art,
@@ -314,21 +334,7 @@ pub fn interface(
     dir: Option<&Path>,
 ) -> Result<(), Error> {
     // Exercise the same profile commands as the interactive game in an isolated INI.
-    struct CheckDir(std::path::PathBuf);
-    impl Drop for CheckDir {
-        fn drop(&mut self) {
-            let _ = std::fs::remove_dir_all(&self.0);
-        }
-    }
-    let test_dir = std::env::temp_dir().join(format!(
-        "banana-sdl-{}-{}",
-        std::process::id(),
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)?
-            .as_nanos()
-    ));
-    std::fs::create_dir(&test_dir)?;
-    let test_dir = CheckDir(test_dir);
+    let test_dir = check_dir()?;
     let store = super::Store::directory(&test_dir.0);
     let mut progress = super::Progress::default();
     progress.clear(1, 54);
@@ -780,6 +786,64 @@ pub fn switch_timing(
     result
 }
 
+/// Clics simulés dans la fenêtre redimensionnée, avec un fichier de langue jetable.
+fn verifier_clics_langues(
+    c: &mut WindowCanvas,
+    art: &mut Art,
+    click: impl Fn(&mut Session, &WindowCanvas, f32, f32),
+) -> Result<(), Error> {
+    use crate::{interface::BAR_Y, langues::ChoixLangue, screen, session::OptionFocus};
+
+    let (ww, wh) = c.window().size();
+    let dir = check_dir()?;
+    let fichier = dir.0.join("langue.txt");
+    // Commencer en anglais pour que le premier clic sur Français change aussi la langue.
+    let mut jeu = Session::new(Langue::English);
+    jeu.settings.enhanced = art.smooth();
+    jeu.settings.language_file = Some(fichier.clone());
+    jeu.load(1, None);
+    let zones = [("libellé", 89, 143), ("nom", 120, 172), ("flèche", 232, 172)];
+    for (zone, x, y) in zones {
+        let ouvrir = |jeu: &mut Session, c: &WindowCanvas| -> Result<(), Error> {
+            click(jeu, c, 350., px::f(BAR_Y + 26));
+            click(jeu, c, px::f(x), px::f(BAR_Y + y));
+            let liste = OptionFocus::Languages { row: jeu.language_row(), from_options: true };
+            if jeu.options != Some(liste) {
+                return Err(format!("Liste des langues absente ou mal positionnée à {ww}×{wh} ({zone})").into());
+            }
+            Ok(())
+        };
+        for (i, langue) in LANGUES.into_iter().enumerate() {
+            ouvrir(&mut jeu, c)?;
+            jeu.draw(c, art)?;
+            let screen::RectSpec(x, y, _, h) = screen::option_row(i);
+            click(&mut jeu, c, px::f(x + 32), px::f(BAR_Y + y + px::at(h) / 2));
+            let relue = ChoixLangue::lire(&fichier);
+            if jeu.options.is_some() || jeu.settings.language_choice != ChoixLangue::Fixe(langue)
+                || relue != ChoixLangue::Fixe(langue)
+            {
+                return Err(format!(
+                    "Sélection à {ww}×{wh} ({zone}) : {langue:?} attendue, choix {:?}, fichier {relue:?}, panneau {:?}",
+                    jeu.settings.language_choice, jeu.options
+                ).into());
+            }
+        }
+        let avant = jeu.settings.language_choice;
+        ouvrir(&mut jeu, c)?;
+        jeu.key(Keycode::Down, None);
+        let screen::RectSpec(x, y, w, h) = screen::CANCEL_LANGUAGE;
+        click(&mut jeu, c, px::f(x + px::at(w) / 2), px::f(BAR_Y + y + px::at(h) / 2));
+        if jeu.options != Some(OptionFocus::Language) || jeu.settings.language_choice != avant
+            || ChoixLangue::lire(&fichier) != avant
+        {
+            return Err(format!("Annulation du choix de langue incorrecte à {ww}×{wh} ({zone})").into());
+        }
+        click(&mut jeu, c, 350., px::f(BAR_Y + 26));
+    }
+    println!("Langues à {ww}×{wh} : {} sélections et {} annulations conformes.", LANGUES.len() * zones.len(), zones.len());
+    Ok(())
+}
+
 /// Vérifie au rendu réel la géométrie des contrôles, puis envoie des clics en points de fenêtre.
 pub fn resize(c: &mut WindowCanvas, art: &mut Art, video: &VideoSubsystem, dir: Option<&Path>) -> Result<(), Error> {
     use crate::{interface::BAR, screen::{H,W}};
@@ -800,6 +864,7 @@ pub fn resize(c: &mut WindowCanvas, art: &mut Art, video: &VideoSubsystem, dir: 
             let y=(oy+k*ly)*px::fs(wh)/px::fs(physical.1);
             mouse_click(game,c,video,x,y);
         };
+        verifier_clics_langues(c, art, click)?;
         game.options = None;
         game.draw(c,art)?;
         click(&mut game,c,350., px::fs(BAR)+26.);

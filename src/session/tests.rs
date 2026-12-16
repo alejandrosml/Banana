@@ -1107,6 +1107,76 @@ fn les_rejeux_de_reference_retombent_sur_leur_fin() {
 
 
 #[test]
+fn un_glissement_ne_peint_pas_sous_un_panneau() {
+    let dir = dossier_test("editeur-panneau");
+    let mut s = Session::new(Langue::Francais);
+    s.set_preferences(Some(dir.clone()));
+    s.key(Keycode::E, None);
+    let (x, y) = centre(5, 5);
+    for touche in [Keycode::F4, Keycode::F1] {
+        s.editeur_appui(x, y, false);
+        assert!(s.editeur_glisse(x + 24, y));
+        let e = s.editeur.as_ref().unwrap();
+        let (cases, curseur) = (e.cases, e.curseur);
+        s.key(touche, None);
+        assert!(!s.editeur_capte_souris());
+        assert!(!s.editeur_glisse(x + 48, y));
+        if touche == Keycode::F4 {
+            s.key(Keycode::Return, None);
+            assert!(matches!(s.options, Some(OptionFocus::Languages { .. })));
+            assert!(!s.editeur_glisse(x + 72, y));
+            s.key(Keycode::Escape, None);
+        }
+        s.editeur_relache();
+        s.key(Keycode::Escape, None);
+        assert!(s.editeur_capte_souris());
+        assert!(!s.editeur_glisse(x + 96, y));
+        let e = s.editeur.as_ref().unwrap();
+        assert_eq!((e.cases, e.curseur), (cases, curseur));
+        assert_eq!(crate::editeur::lire_fichier(&dir.join("etages/brouillon.txt")).unwrap(), cases);
+    }
+    drop(s);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn le_clic_droit_n_efface_pas_sous_un_menu_ou_un_dialogue() {
+    let dir = dossier_test("editeur-effacement");
+    let (x, y) = centre(5, 5);
+    for touche in [Keycode::F10, Keycode::F12] {
+        let mut s = Session::new(Langue::Francais);
+        s.set_preferences(Some(dir.clone()));
+        let mut grille = crate::editeur::Editeur::vierge();
+        for colonne in 5..=7 {
+            grille[banana_fr::position(colonne, 5).unwrap()] = 3;
+        }
+        s.ouvrir_editeur(Some(grille));
+        s.editeur_appui(x, y, true);
+        assert!(s.editeur_glisse(x + 24, y));
+        s.key(touche, None);
+        assert!(!s.editeur_capte_souris());
+        assert!(!s.editeur_glisse(x + 48, y));
+        s.editeur_relache();
+        s.key(Keycode::Escape, None);
+        assert!(s.editeur_capte_souris());
+        assert!(!s.editeur_glisse(x + 48, y));
+
+        let mut attendu = grille;
+        attendu[banana_fr::position(5, 5).unwrap()] = 0;
+        attendu[banana_fr::position(6, 5).unwrap()] = 0;
+        assert_eq!(s.editeur.as_ref().unwrap().cases, attendu);
+        let brouillon = dir.join("etages/brouillon.txt");
+        assert_eq!(crate::editeur::lire_fichier(&brouillon).unwrap(), attendu);
+
+        // Tout le trait s’annule en une fois, même après l’ouverture du panneau.
+        s.key(Keycode::Z, None);
+        assert_eq!(s.editeur.as_ref().unwrap().cases, grille);
+        assert_eq!(crate::editeur::lire_fichier(&brouillon).unwrap(), grille);
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn l_editeur_pose_efface_annule_et_garde_son_brouillon() {
     use crate::editeur::{PALETTE, PAL_PAS, PAL_X, PAL_Y};
     let dir = dossier_test("editeur-brouillon");

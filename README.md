@@ -1,12 +1,14 @@
 # Banana
 
-**Version 1.6.0 (compilation 27)** · [Alejandro San Martin Lamas](https://github.com/alejandrosml)
+**Sources 1.6.1 (compilation 28)** · [Alejandro San Martin Lamas](https://github.com/alejandrosml)
 
 Banana est un portage en Rust de *Banania*, le jeu de réflexion de 1992 créé par Rüdiger Appel et illustré par Markuß Golschinski. Guidez Berti dans les 50 étages de l’entrepôt. Ramassez toutes les peaux de banane, poussez les caisses et ouvrez les portes avec les clés correspondantes. Gardez une issue pour échapper aux monstres.
 
-## Télécharger
+Dans l’éditeur, si vous ouvrez l’aide ou les options pendant un tracé, la souris ne dessine plus et n’efface plus de cases derrière le panneau. Le brouillon conserve le tracé effectué avant l’ouverture du panneau.
 
-[Site en 13 langues](https://alejandrosml.github.io/Banana/) · [Mac Apple Silicon et Intel](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.0-macOS-universal.zip) · [Windows x64](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.0-Windows-x64.zip) · [Windows ARM64](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.0-Windows-arm64.zip) · [Empreintes SHA-256](https://alejandrosml.github.io/Banana/telechargements/SHA256.txt)
+## Télécharger la version publiée 1.6.1
+
+[Site en 13 langues](https://alejandrosml.github.io/Banana/) · [Mac Apple Silicon et Intel](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.1-macOS-universal.zip) · [Windows x64](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.1-Windows-x64.zip) · [Windows ARM64](https://alejandrosml.github.io/Banana/telechargements/Banana-1.6.1-Windows-arm64.zip) · [Empreintes SHA-256](https://alejandrosml.github.io/Banana/telechargements/SHA256.txt)
 
 Sur Mac, décompressez l’archive et ouvrez **Banana.app**. Sous Windows, extrayez le dossier entier et ouvrez **Banana.exe** en laissant les autres fichiers à côté.
 
@@ -31,7 +33,7 @@ L’interface et les notices existent en **13 langues**. Vous pouvez choisir le 
 
 ## Compiler et lancer
 
-Installez Rust 1.89 ou plus récent avec Cargo, un compilateur C et C++ et les outils de développement de votre système. Sur macOS, installez les outils en ligne de commande de Xcode et lancez `export MACOSX_DEPLOYMENT_TARGET=11.0` avant la compilation pour donner la même cible à SDL et à Rust. Sous Windows, utilisez les outils de compilation Visual Studio avec le SDK Windows. Sous Linux, les bibliothèques nécessaires au son et à l’affichage sont indiquées dans le [workflow de vérification](.github/workflows/verification.yml).
+Installez la dernière version stable de Rust avec rustup, un compilateur C et C++ et les outils de développement de votre système. Avant de compiler, lancez `rustup update stable --no-self-update`. Le dépôt sélectionne le canal stable. Sur macOS, installez les outils en ligne de commande de Xcode et lancez `export MACOSX_DEPLOYMENT_TARGET=11.0` avant la compilation pour donner la même cible à SDL et à Rust. Sous Windows, utilisez les outils de compilation Visual Studio avec le SDK Windows. Sous Linux, les bibliothèques nécessaires au son et à l’affichage sont indiquées dans le [workflow de vérification](.github/workflows/verification.yml).
 
 Depuis la racine du dépôt, avec SDL 3 et ses fichiers de développement installés, lancez le jeu avec la commande suivante.
 
@@ -49,7 +51,7 @@ Le binaire se trouve dans `target/release` avec les réglages Cargo par défaut.
 
 ## Vérifier
 
-Les tests unitaires s’exécutent avec Cargo. Le contrôle complet utilise aussi Python 3.12, Clippy, rustup et la chaîne Rust 1.89.0.
+Les tests et Clippy utilisent Rust stable. Le contrôle complet utilise aussi Python 3.12 et vérifie séparément la compatibilité avec Rust 1.89.0, le minimum déclaré.
 
 ```sh
 cargo test --release --locked

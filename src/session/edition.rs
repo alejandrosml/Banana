@@ -255,6 +255,10 @@ impl Session {
     }
     /// La souris glisse, bouton tenu : faux si rien n’a changé.
     pub fn editeur_glisse(&mut self, x: i32, y: i32) -> bool {
+        // Un panneau peut s’ouvrir au clavier pendant que le bouton reste enfoncé.
+        if !self.editeur_capte_souris() {
+            return false;
+        }
         let Some(e) = &mut self.editeur else { return false };
         let (Some(piece), Some(i)) = (e.trace, Self::case_sous(x, y)) else { return false };
         let change = e.curseur != i;

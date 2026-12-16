@@ -1,0 +1,155 @@
+name: Paquets Banana 1.6.1 (28)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/diffusion-1.6.1.yml']
+  workflow_dispatch:
+permissions: {}
+
+concurrency: diffusion-banana-1.6.1
+
+jobs:
+  verifier:
+    if: github.repository == 'alejandrosml/Banana' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15-intel, arch: X64, paquet: macOS-universal}
+          - {os: macos-latest, arch: ARM64, paquet: macOS-universal}
+          - {os: windows-latest, arch: X64, paquet: Windows-x64}
+          - {os: windows-11-arm, arch: ARM64, paquet: Windows-arm64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PAQUET: ${{ matrix.paquet }}
+      CIBLE: ${{ matrix.arch }}
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SDL_AUDIO_DRIVER: dummy
+      SDL_VIDEO_DRIVER: dummy
+      SDL_RENDER_DRIVER: software
+    steps:
+      - name: Vérifier et exécuter le ZIP de diffusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ARCH" = "$CIBLE"
+          py=python3
+          if [[ "$RUNNER_OS" = Windows ]]; then py=python; fi
+          "$py" -u - <<'PY'
+          import hashlib, os, plistlib, subprocess, tempfile, zipfile
+          from pathlib import Path
+          sha = {
+              'macOS-universal': 'e56ed87843651256c32111b484b60931b0a39b5dde86f822c4b1eab835478919',
+              'Windows-x64': '54df4b8fc947c3ee8a5d256897ac7b2ef70a79318599a8a73cdc9fb913367a5e',
+              'Windows-arm64': '7037cdf6cc9fd48775a732d00f7d60a8cbca37977e382d14c3a10746c534856c',
+          }
+          def run(*cmd):
+              print(*cmd)
+              result = subprocess.run(cmd, capture_output=True, timeout=180)
+              print((result.stdout + result.stderr).decode('utf-8', 'replace').strip()[-1000:])
+              result.check_returncode()
+              return result.stdout + result.stderr if cmd[0] == 'spctl' else result.stdout
+          def require(ok, message):
+              if not ok:
+                  raise SystemExit(message)
+          variant = os.environ['PAQUET']
+          with tempfile.TemporaryDirectory(prefix='Banana QA é ') as tmp:
+              folder = Path(tmp)
+              archive = folder / f'Banana-1.6.1-{variant}.zip'
+              run('curl', '-fsSL', '--proto', '=https', '--retry', '3', '--retry-all-errors', '-o', archive,
+                  'https://alejandrosml.github.io/Banana/telechargements/' + archive.name)
+              digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+              require(digest == sha[variant], 'SHA-256 inattendu ' + digest)
+              print('SHA-256 vérifié', digest)
+              mac = variant == 'macOS-universal'
+              if mac:
+                  run('ditto', '-x', '-k', archive, folder)
+                  app = folder / 'Banana.app'
+                  exe = app / 'Contents/MacOS/banana-fr'
+                  info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
+                  require((info['CFBundleShortVersionString'], info['CFBundleVersion']) == ('1.6.1', '28'), 'Version Mac incorrecte')
+                  for obj in [exe, app / 'Contents/Frameworks/libSDL3.dylib']:
+                      require(set(run('lipo', '-archs', obj).split()) == {b'arm64', b'x86_64'}, 'Architecture Mac incorrecte')
+                      run('codesign', '--verify', '--strict', '--all-architectures',
+                          '-R=anchor apple generic and certificate leaf[subject.OU] = "4FQA525DB9" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists', obj)
+                  run('codesign', '--verify', '--deep', '--strict', '--all-architectures', '--verbose=2', app)
+                  run('xcrun', 'stapler', 'validate', app)
+              else:
+                  with zipfile.ZipFile(archive) as z:
+                      require(len(z.namelist()) == 212, 'Inventaire Windows incorrect')
+                      z.extractall(folder)
+                  exe = folder / 'Banana/Banana.exe'
+                  for obj in [exe, exe.with_name('SDL3.dll')]:
+                      pe = obj.read_bytes()
+                      pos = int.from_bytes(pe[60:64], 'little')
+                      machine = {'Windows-x64': b'\x64\x86', 'Windows-arm64': b'\x64\xaa'}[variant]
+                      require(pe[pos:pos+6] == b'PE\0\0' + machine, 'Architecture PE incorrecte')
+              for flags, fingerprint in [([], b'10dc1ad642b4ab56'), (['--classique'], b'bdf26907cf5b5334')]:
+                  for opt in ['--verifier', '--verifier-acteurs', '--verifier-fenetre', '--verifier-mode-facile', '--verifier-manette']:
+                      run(exe, *flags, opt)
+                  require(fingerprint in run(exe, *flags, '--verifier-plateaux'), 'Empreinte de plateau incorrecte')
+                  require(b'3240 images, trois Berti suivis' in run(exe, *flags, '--capturer-demo'), 'Démonstration incorrecte')
+              solution = folder / 'trajet.txt'
+              run(exe, '--resoudre', '21', '3', solution)
+              require('étage 21, réussi en 47 pas'.encode() in run(exe, '--verifier-rejeu', solution), 'Rejeu incorrect')
+              if mac:
+                  status = run('spctl', '--status')
+                  run('spctl', '--assess', '--type', 'execute', '--verbose=4', app)
+                  require(b'assessments enabled' in status, 'Gatekeeper inactif sur la VM, validation à reprendre sur Mac')
+          PY
+
+  publier:
+    needs: verifier
+    if: github.repository == 'alejandrosml/Banana' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Contrôler les quatorze pages et télécharger les trois archives
+        run: |
+          set -euo pipefail
+          site=https://alejandrosml.github.io/Banana
+          fetch() { curl --fail --silent --show-error --location --proto '=https' --retry 4 --retry-all-errors "$1" -o "$2"; }
+          for suffix in '' fr/ en/ es/ de/ it/ nl/ pt-br/ pt-pt/ ru/ ja/ ko/ zh-hans/ zh-hant/; do
+            fetch "$site/${suffix}index.html?v=1.6.1" page.html
+            grep -Fq 'https://github.com/alejandrosml/Banana' page.html
+            for name in macOS-universal Windows-x64 Windows-arm64; do
+              grep -Fq "telechargements/Banana-1.6.1-$name.zip" page.html
+            done
+            grep -Fq 'telechargements/SHA256.txt' page.html
+            echo "OK $site/${suffix}index.html"
+          done
+          fetch "$site/telechargements/SHA256.txt?v=1.6.1" SHA256.txt
+          echo '7d3af8e6e7676378b276a3f8944dcc8b96c26fbaadd0222ea915e124f8bdd59b  SHA256.txt' | sha256sum --check
+          for name in macOS-universal Windows-x64 Windows-arm64; do
+            file="Banana-1.6.1-$name.zip"
+            fetch "$site/telechargements/$file" "$file"
+          done
+          sha256sum --check --strict SHA256.txt
+      - name: Publier la version avec ses empreintes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          [Banana en 13 langues](https://alejandrosml.github.io/Banana/) · Compilation 28 · [Alejandro San Martin Lamas](https://github.com/alejandrosml)
+
+          Dans l’éditeur, si vous ouvrez l’aide ou les options pendant un tracé, la souris ne dessine plus et n’efface plus de cases derrière le panneau. Le brouillon conserve le tracé effectué avant l’ouverture du panneau.
+
+          Choisissez votre langue avec **F4**. Les menus et l’aide suivent votre choix. **F6** ouvre la notice illustrée du style graphique en cours.
+
+          Pendant une partie, **S** montre une solution depuis la position de Berti sans modifier votre progression. Le solveur indique quand il a prouvé le minimum de pas. **V** rejoue le dernier essai et **E** ouvre l’éditeur d’étages.
+
+          - **Mac Intel et Apple Silicon** — décompressez le ZIP universel puis ouvrez Banana.app. L’application est signée par Alejandro San Martin Lamas et notarisée par Apple.
+          - **Windows x64 et ARM64** — choisissez le ZIP de votre processeur, extrayez le dossier entier puis ouvrez Banana.exe.
+
+          Le fichier SHA256.txt permet de vérifier les trois téléchargements.
+
+          Jeu et sons de Rüdiger Appel, dessins de Markuß Golschinski. Adaptation en Rust par Alejandro San Martin Lamas.
+          NOTES
+          gh release create v1.6.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Banana 1.6.1" --notes-file notes.md --latest \
+            Banana-1.6.1-macOS-universal.zip Banana-1.6.1-Windows-x64.zip Banana-1.6.1-Windows-arm64.zip SHA256.txt

@@ -77,6 +77,9 @@ def main():
         # CMake, Clang et rustc doivent cibler la même version du système.
         env.setdefault('MACOSX_DEPLOYMENT_TARGET', '11.0')
 
+    etape('Chaîne Rust utilisée pour les tests et le jeu')
+    lancer(['rustc', '-Vv'], env)
+    lancer(cargo + ['-V'], env)
     etape('Tests')
     lancer(cargo + ['test', '--release'] + drapeaux, env)
     if options.complet:
@@ -130,7 +133,8 @@ def main():
                              ['--capturer-jonctions-svg', str(dossier / f'jonctions{nom}')],
                              ['--mesurer-bascule']):
                 print(f'   {" ".join(controle[:1])}', flush=True)
-                lancer(prefixe + controle, env_jeu, sortie=True)
+                # Laisser le détail des clics et des tailles de fenêtre dans les journaux CI.
+                lancer(prefixe + controle, env_jeu, sortie=controle[0] != '--verifier-fenetre')
             plateaux = lancer(prefixe + ['--verifier-plateaux'], env_jeu, sortie=True)
             if PLATEAUX[mode] not in plateaux:
                 raise Echec(f'Plateaux {nom} : empreinte {PLATEAUX[mode]} attendue, reçu {plateaux.strip()[-80:]}')
